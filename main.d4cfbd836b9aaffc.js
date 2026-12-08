@@ -118003,9 +118003,9 @@ class UtilProvider {
   getValidMsiteFolder(theme) {
     const allowedThemes = ['cbustheme', 'networktheme', 'seabirdTheme', 'shyamolitheme', 'seabirdThemeNew'];
     if (theme && allowedThemes.includes(theme)) {
-      return 'seabirdThemeNew';
+      return theme;
     }
-    return 'seabirdThemeNew';
+    return '';
   }
 }
 _UtilProvider = UtilProvider;
