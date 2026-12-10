@@ -757,7 +757,7 @@ class PartnerWithUsPage {
     this.isSubmitted = false;
   }
   preventNonNumeric(event) {
-    if (['e', 'E', '+', '-', '.'].includes(event.key)) {
+    if (['e', 'E', '+', '-', '.', '='].includes(event.key)) {
       event.preventDefault();
     }
   }

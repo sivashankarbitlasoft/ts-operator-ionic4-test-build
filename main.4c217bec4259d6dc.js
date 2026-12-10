@@ -71090,7 +71090,7 @@ class AppData {
     //Mobile web or IOS version can change from here
     this.mobileWebVersion = "10.12.26"; // For making www folder or mobweb build change <base href="/"> to <base href="./"> otherwise keep it <base href="/"> in index.html page
     this.iosVersion = "19.9";
-    this.androidVersion = "26.2";
+    this.androidVersion = "30.0";
     this.IsVideoSplash = false; // For making www folder or mobweb build change <base href="/"> to <base href="./"> otherwise keep it <base href="/"> in index.html page
     // this.BASE_URL = location.origin + '/';  // For making www folder or mobweb build change <base href="/"> to <base href="./"> otherwise keep it <base href="/"> in index.html page
     this.BASE_URL = "https://jpsb-qa1.ticketsimply.co.in/";
