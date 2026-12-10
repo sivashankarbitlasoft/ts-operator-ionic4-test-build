@@ -2738,11 +2738,20 @@ html{font-family:var(--ion-font-family)}@supports(-webkit-touch-callout: none){h
   --background: var(--sb-bg);
   font-family: var(--sb-font);
 }
+[data-theme=seabirdThemeNew] .sb-pax .sb-partner-hero {
+  background: var(--sb-color-sea) !important;
+}
 [data-theme=seabirdThemeNew] .sb-pax__form {
   padding: 12px var(--sb-gutter) 24px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+[data-theme=seabirdThemeNew] .sb-pax__form .sb-submit-btn {
+  --background: var(--sb-color-sea);
+  --color: var(--sb-on-brand);
+  height: 48px;
+  --border-radius: var(--sb-radius-tile);
 }
 [data-theme=seabirdThemeNew] .sb-pax-card { /* 6:92 / 6:104: white, radius 16, 16 inset, title at y17 */
   padding: 17px 16px 16px;
