@@ -2786,7 +2786,8 @@ class CommonService {
       allowToShowThePartnerWithUs: (localData === null || localData === void 0 ? void 0 : localData.allow_to_show_the_partner_with_us) || false,
       minimumSeatCountForGroupOffer: (localData === null || localData === void 0 ? void 0 : localData.minimum_seat_count_for_group_offer) || 0,
       isAutoApplyGroupOffer: (localData === null || localData === void 0 ? void 0 : localData.is_auto_apply_group_offer) || false,
-      show_fare_on_calendar: (localData === null || localData === void 0 ? void 0 : localData.show_fare_on_calendar) || false
+      show_fare_on_calendar: (localData === null || localData === void 0 ? void 0 : localData.show_fare_on_calendar) || false,
+      availableSeatTypeCountDisplayOnSrpPage: (localData === null || localData === void 0 ? void 0 : localData.show_available_seat_type_count_display_on_srp_page) || false
       // -----------------------------------end---------------------------------------------------------------------
     };
     let metaData = preparedData;
@@ -71367,9 +71368,9 @@ class AppData {
     this.isANDROID = false; // For making android build change <base href="./"> to <base href="/"> otherwise keep it <base href="/"> in index.html page
     this.isWEBAPP = true; // For making www folder or mobweb build change <base href="/"> to <base href="./"> otherwise keep it <base href="/"> in index.html page
     //Mobile web or IOS version can change from here
-    this.mobileWebVersion = "11.12.26"; // For making www folder or mobweb build change <base href="/"> to <base href="./"> otherwise keep it <base href="/"> in index.html page
+    this.mobileWebVersion = "23.12.26"; // For making www folder or mobweb build change <base href="/"> to <base href="./"> otherwise keep it <base href="/"> in index.html page
     this.iosVersion = "1.0";
-    this.androidVersion = "26.2";
+    this.androidVersion = "30.0";
     this.IsVideoSplash = false; // For making www folder or mobweb build change <base href="/"> to <base href="./"> otherwise keep it <base href="/"> in index.html page
     // this.BASE_URL = location.origin + '/';  // For making www folder or mobweb build change <base href="/"> to <base href="./"> otherwise keep it <base href="/"> in index.html page
     this.BASE_URL = "https://jpsb-qa1.ticketsimply.co.in/";
