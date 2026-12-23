@@ -5992,7 +5992,6 @@ class SeatLayoutPage {
     this.showShyamoliCoachLayout = false;
     this.busType = '';
     this.totalBookingAmountAfterDiscount = "";
-    this.isGroupOfferEnabled = false;
     const platformnew = _capacitor_core__WEBPACK_IMPORTED_MODULE_5__.Capacitor.getPlatform();
     this.isIos = platformnew === 'ios' ? true : false;
     this.metaData = this.commonStorage.getItem("metaData");
@@ -6429,7 +6428,6 @@ class SeatLayoutPage {
         } else {
           this.serviceDetailsFull = serviceDetails;
           this.showShyamoliCoachLayout = true;
-          this.isGroupOfferEnabled = this.serviceDetailsFull.is_group_offer_enabled ? this.serviceDetailsFull.is_group_offer_enabled : false;
           if (this.metaData.msiteFolder == 'ourbustheme') {
             this.costArray = this.serviceDetailsFull.all_fare_details ? this.removeDuplicateFare(this.serviceDetailsFull.all_fare_details) : null;
           } else {
@@ -7805,7 +7803,6 @@ class SeatLayoutPage {
         if (this.metaData.allowBPDPFare) {
           if (this.boardingStage && this.droppingStage) {
             if (this.globalData.DEPARTURE_DATE_RETURN && this.globalData.DEPARTURE_DATE_RETURN.formattedDate && !this.isreturnTrip) {
-              this.commonStorage.setItem("isGroupOfferService", this.isGroupOfferEnabled);
               let navigationExtras = {
                 queryParams: {
                   is_return_trip: true
@@ -7818,9 +7815,6 @@ class SeatLayoutPage {
               this.commonStorage.setItem('transactionCharges', 0);
               this.commonStorage.setItem('selectedRoute', this.selectedRoute);
               if (this.isReturn) {
-                if (this.commonStorage.getItem("isGroupOfferService") != true) {
-                  this.commonStorage.setItem("isGroupOfferService", this.isGroupOfferEnabled);
-                }
                 this.commonStorage.setItem("reservationDataReturn", reservationData);
                 this.commonStorage.localSet("reservationDataReturn", reservationData);
                 this.globalData.RESERVATION_DATA_RETURN = reservationData;
@@ -7831,7 +7825,6 @@ class SeatLayoutPage {
                 };
                 this.navCtrl.navigateForward('passenger-details', navigationExtras);
               } else {
-                this.commonStorage.setItem("isGroupOfferService", this.isGroupOfferEnabled);
                 this.commonStorage.setItem("reservationData", reservationData);
                 this.commonStorage.localSet("reservationData", reservationData);
                 this.globalData.RESERVATION_DATA = reservationData;
@@ -7849,9 +7842,6 @@ class SeatLayoutPage {
           this.commonStorage.setItem('transactionCharges', 0);
           this.commonStorage.setItem('selectedRoute', this.selectedRoute);
           if (this.isReturn) {
-            if (this.commonStorage.getItem("isGroupOfferService") != true) {
-              this.commonStorage.setItem("isGroupOfferService", this.isGroupOfferEnabled);
-            }
             this.commonStorage.setItem("reservationDataReturn", reservationData);
             this.commonStorage.localSet("reservationDataReturn", reservationData);
             this.globalData.RESERVATION_DATA_RETURN = reservationData;
@@ -7863,7 +7853,6 @@ class SeatLayoutPage {
             // this.commonService.gTrack("Seat Layout")
             this.router.navigate(['stage-details'], navigationExtras);
           } else {
-            this.commonStorage.setItem("isGroupOfferService", this.isGroupOfferEnabled);
             this.commonStorage.setItem("reservationData", reservationData);
             this.commonStorage.localSet("reservationData", reservationData);
             this.globalData.RESERVATION_DATA = reservationData;
@@ -11041,7 +11030,7 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵadvance"]();
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵproperty"]("ngIf", (seat_r6 == null ? null : seat_r6.number) == "ST_IMG");
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵadvance"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵproperty"]("ngIf", (seat_r6 == null ? null : seat_r6.number) == "ROOF_EXIT");
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵproperty"]("ngIf", (seat_r6 == null ? null : seat_r6.number) == "ROOF_EXIT" && ctx_r1.currentBerthType == "upper");
   }
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_1_span_1_span_1_Template(rf, ctx) {
@@ -11509,7 +11498,7 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_1_span_1_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 106);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -11522,7 +11511,7 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_1_span_2_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 108);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -11535,7 +11524,7 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_1_span_3_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 108);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -11547,9 +11536,9 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_1_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 103);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_1_span_1_Template, 2, 2, "span", 104)(2, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_1_span_2_Template, 2, 2, "span", 105)(3, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_1_span_3_Template, 2, 1, "span", 105);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](4, "span", 106);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 102);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_1_span_1_Template, 2, 2, "span", 103)(2, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_1_span_2_Template, 2, 2, "span", 104)(3, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_1_span_3_Template, 2, 1, "span", 104);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](4, "span", 105);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -11568,7 +11557,7 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_2_div_4_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 115);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 114);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -11581,7 +11570,7 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_2_div_5_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 116);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 115);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -11593,12 +11582,12 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_2_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 109);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 108);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵnamespaceSVG"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 110);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 111)(3, "rect", 112);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 109);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 110)(3, "rect", 111);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](4, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_2_div_4_Template, 2, 1, "div", 113)(5, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_2_div_5_Template, 2, 1, "div", 114);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](4, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_2_div_4_Template, 2, 1, "div", 112)(5, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_2_div_5_Template, 2, 1, "div", 113);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -11613,7 +11602,7 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_3_span_1_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 106);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -11626,7 +11615,7 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_3_span_2_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 108);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -11639,7 +11628,7 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_3_span_3_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 108);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -11651,9 +11640,9 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_3_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 117);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_3_span_1_Template, 2, 2, "span", 104)(2, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_3_span_2_Template, 2, 2, "span", 105)(3, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_3_span_3_Template, 2, 1, "span", 105);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](4, "span", 106);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 116);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_3_span_1_Template, 2, 2, "span", 103)(2, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_3_span_2_Template, 2, 2, "span", 104)(3, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_3_span_3_Template, 2, 1, "span", 104);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](4, "span", 105);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -11672,7 +11661,7 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_4_div_4_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 115);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 114);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -11685,7 +11674,7 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_4_div_5_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 116);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 115);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -11697,12 +11686,12 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_4_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 118);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 117);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵnamespaceSVG"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 119);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 120)(3, "rect", 121);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 118);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 119)(3, "rect", 120);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](4, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_4_div_4_Template, 2, 1, "div", 113)(5, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_4_div_5_Template, 2, 1, "div", 114);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](4, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_4_div_4_Template, 2, 1, "div", 112)(5, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_4_div_5_Template, 2, 1, "div", 113);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -11717,7 +11706,7 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_5_span_1_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 106);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -11730,7 +11719,7 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_5_span_2_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 108);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -11743,7 +11732,7 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_5_span_3_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 108);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -11755,9 +11744,9 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_5_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 122);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_5_span_1_Template, 2, 2, "span", 104)(2, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_5_span_2_Template, 2, 2, "span", 105)(3, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_5_span_3_Template, 2, 1, "span", 105);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](4, "span", 106);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 121);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_5_span_1_Template, 2, 2, "span", 103)(2, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_5_span_2_Template, 2, 2, "span", 104)(3, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_5_span_3_Template, 2, 1, "span", 104);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](4, "span", 105);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -11776,7 +11765,7 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_6_div_4_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 115);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 114);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -11789,7 +11778,7 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_6_div_5_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 116);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 115);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -11801,12 +11790,12 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_6_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 123);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 122);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵnamespaceSVG"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 110);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 111)(3, "rect", 112);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 109);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 110)(3, "rect", 111);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](4, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_6_div_4_Template, 2, 1, "div", 113)(5, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_6_div_5_Template, 2, 1, "div", 114);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](4, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_6_div_4_Template, 2, 1, "div", 112)(5, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_6_div_5_Template, 2, 1, "div", 113);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -11821,7 +11810,7 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_7_span_1_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 106);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -11834,7 +11823,7 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_7_span_2_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 108);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -11847,7 +11836,7 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_7_span_3_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 108);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -11859,9 +11848,9 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_7_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 124);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_7_span_1_Template, 2, 2, "span", 104)(2, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_7_span_2_Template, 2, 2, "span", 105)(3, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_7_span_3_Template, 2, 1, "span", 105);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](4, "span", 106);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 123);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_7_span_1_Template, 2, 2, "span", 103)(2, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_7_span_2_Template, 2, 2, "span", 104)(3, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_7_span_3_Template, 2, 1, "span", 104);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](4, "span", 105);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -11880,7 +11869,7 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_8_div_4_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 115);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 114);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -11893,7 +11882,7 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_8_div_5_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 116);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 115);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -11905,12 +11894,12 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_8_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 125);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 124);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵnamespaceSVG"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 126);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 127)(3, "rect", 128);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 125);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 126)(3, "rect", 127);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](4, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_8_div_4_Template, 2, 1, "div", 113)(5, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_8_div_5_Template, 2, 1, "div", 114);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](4, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_8_div_4_Template, 2, 1, "div", 112)(5, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_8_div_5_Template, 2, 1, "div", 113);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -11925,8 +11914,8 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_9_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 129);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](1, "span", 106);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 128);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](1, "span", 105);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -11938,10 +11927,10 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_10_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 130);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 129);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵnamespaceSVG"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 126);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 131)(3, "rect", 132);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 125);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 130)(3, "rect", 131);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]()();
   }
   if (rf & 2) {
@@ -11951,8 +11940,8 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_11_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 133);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](1, "span", 106);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 132);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](1, "span", 105);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -11964,10 +11953,10 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_12_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 134);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 133);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵnamespaceSVG"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 126);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 131)(3, "rect", 132);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 125);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 130)(3, "rect", 131);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]()();
   }
   if (rf & 2) {
@@ -11977,8 +11966,8 @@ function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 90);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_1_Template, 5, 13, "span", 91)(2, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_2_Template, 6, 5, "span", 92)(3, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_3_Template, 5, 13, "span", 93)(4, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_4_Template, 6, 5, "span", 94)(5, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_5_Template, 5, 13, "span", 95)(6, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_6_Template, 6, 5, "span", 96)(7, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_7_Template, 5, 13, "span", 97)(8, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_8_Template, 6, 5, "span", 98)(9, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_9_Template, 2, 10, "span", 99)(10, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_10_Template, 4, 3, "span", 100)(11, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_11_Template, 2, 10, "span", 101)(12, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_12_Template, 4, 3, "span", 102);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div");
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_1_Template, 5, 13, "span", 90)(2, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_2_Template, 6, 5, "span", 91)(3, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_3_Template, 5, 13, "span", 92)(4, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_4_Template, 6, 5, "span", 93)(5, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_5_Template, 5, 13, "span", 94)(6, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_6_Template, 6, 5, "span", 95)(7, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_7_Template, 5, 13, "span", 96)(8, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_8_Template, 6, 5, "span", 97)(9, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_9_Template, 2, 10, "span", 98)(10, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_10_Template, 4, 3, "span", 99)(11, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_11_Template, 2, 10, "span", 100)(12, GridCoachUsingTableComponent_div_1_div_3_tr_5_ng_container_1_td_1_div_1_div_2_div_2_span_12_Template, 4, 3, "span", 101);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -12217,17 +12206,10 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
 }
-function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_1_span_10_Template(rf, ctx) {
-  if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span");
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](1, "img", 39);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
-  }
-}
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_1_Template(rf, ctx) {
   if (rf & 1) {
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 27)(1, "div", 28);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](2, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_1_span_2_Template, 2, 0, "span", 29)(3, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_1_span_3_Template, 2, 0, "span", 29)(4, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_1_span_4_Template, 2, 0, "span", 29)(5, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_1_span_5_Template, 2, 0, "span", 29)(6, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_1_span_6_Template, 2, 0, "span", 29)(7, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_1_span_7_Template, 2, 0, "span", 29)(8, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_1_span_8_Template, 2, 0, "span", 29)(9, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_1_span_9_Template, 2, 0, "span", 29)(10, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_1_span_10_Template, 2, 0, "span", 14);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](2, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_1_span_2_Template, 2, 0, "span", 29)(3, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_1_span_3_Template, 2, 0, "span", 29)(4, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_1_span_4_Template, 2, 0, "span", 29)(5, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_1_span_5_Template, 2, 0, "span", 29)(6, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_1_span_6_Template, 2, 0, "span", 29)(7, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_1_span_7_Template, 2, 0, "span", 29)(8, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_1_span_8_Template, 2, 0, "span", 29)(9, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_1_span_9_Template, 2, 0, "span", 29);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]()();
   }
   if (rf & 2) {
@@ -12249,8 +12231,6 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵproperty"]("ngIf", (seat_r12 == null ? null : seat_r12.number) == "DR_IMG" && (ctx_r1.metaData == null ? null : ctx_r1.metaData.msiteFolder) !== "seabirdTheme");
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵadvance"]();
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵproperty"]("ngIf", (seat_r12 == null ? null : seat_r12.number) == "ST_IMG");
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵadvance"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵproperty"]("ngIf", (seat_r12 == null ? null : seat_r12.number) == "ROOF_EXIT");
   }
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_1_span_1_span_1_Template(rf, ctx) {
@@ -12718,7 +12698,7 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_1_span_1_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 106);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -12731,7 +12711,7 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_1_span_2_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 108);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -12744,7 +12724,7 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_1_span_3_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 108);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -12756,9 +12736,9 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_1_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 103);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_1_span_1_Template, 2, 2, "span", 104)(2, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_1_span_2_Template, 2, 2, "span", 105)(3, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_1_span_3_Template, 2, 1, "span", 105);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](4, "span", 106);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 102);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_1_span_1_Template, 2, 2, "span", 103)(2, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_1_span_2_Template, 2, 2, "span", 104)(3, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_1_span_3_Template, 2, 1, "span", 104);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](4, "span", 105);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -12777,7 +12757,7 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_2_div_4_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 115);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 114);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -12790,7 +12770,7 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_2_div_5_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 116);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 115);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -12802,12 +12782,12 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_2_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 109);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 108);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵnamespaceSVG"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 110);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 111)(3, "rect", 112);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 109);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 110)(3, "rect", 111);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](4, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_2_div_4_Template, 2, 1, "div", 113)(5, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_2_div_5_Template, 2, 1, "div", 114);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](4, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_2_div_4_Template, 2, 1, "div", 112)(5, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_2_div_5_Template, 2, 1, "div", 113);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -12822,7 +12802,7 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_3_span_1_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 106);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -12835,7 +12815,7 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_3_span_2_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 108);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -12848,7 +12828,7 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_3_span_3_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 108);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -12860,9 +12840,9 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_3_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 117);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_3_span_1_Template, 2, 2, "span", 104)(2, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_3_span_2_Template, 2, 2, "span", 105)(3, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_3_span_3_Template, 2, 1, "span", 105);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](4, "span", 106);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 116);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_3_span_1_Template, 2, 2, "span", 103)(2, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_3_span_2_Template, 2, 2, "span", 104)(3, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_3_span_3_Template, 2, 1, "span", 104);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](4, "span", 105);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -12881,7 +12861,7 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_4_div_4_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 115);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 114);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -12894,7 +12874,7 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_4_div_5_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 116);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 115);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -12906,12 +12886,12 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_4_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 118);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 117);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵnamespaceSVG"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 119);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 120)(3, "rect", 121);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 118);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 119)(3, "rect", 120);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](4, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_4_div_4_Template, 2, 1, "div", 113)(5, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_4_div_5_Template, 2, 1, "div", 114);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](4, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_4_div_4_Template, 2, 1, "div", 112)(5, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_4_div_5_Template, 2, 1, "div", 113);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -12926,7 +12906,7 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_5_span_1_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 106);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -12939,7 +12919,7 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_5_span_2_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 108);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -12952,7 +12932,7 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_5_span_3_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 108);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -12964,9 +12944,9 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_5_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 122);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_5_span_1_Template, 2, 2, "span", 104)(2, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_5_span_2_Template, 2, 2, "span", 105)(3, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_5_span_3_Template, 2, 1, "span", 105);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](4, "span", 106);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 121);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_5_span_1_Template, 2, 2, "span", 103)(2, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_5_span_2_Template, 2, 2, "span", 104)(3, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_5_span_3_Template, 2, 1, "span", 104);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](4, "span", 105);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -12985,7 +12965,7 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_6_div_4_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 115);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 114);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -12998,7 +12978,7 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_6_div_5_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 116);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 115);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -13010,12 +12990,12 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_6_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 123);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 122);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵnamespaceSVG"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 110);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 111)(3, "rect", 112);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 109);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 110)(3, "rect", 111);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](4, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_6_div_4_Template, 2, 1, "div", 113)(5, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_6_div_5_Template, 2, 1, "div", 114);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](4, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_6_div_4_Template, 2, 1, "div", 112)(5, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_6_div_5_Template, 2, 1, "div", 113);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -13030,7 +13010,7 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_7_span_1_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 106);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -13043,7 +13023,7 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_7_span_2_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 108);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -13056,7 +13036,7 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_7_span_3_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 108);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -13068,9 +13048,9 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_7_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 124);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_7_span_1_Template, 2, 2, "span", 104)(2, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_7_span_2_Template, 2, 2, "span", 105)(3, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_7_span_3_Template, 2, 1, "span", 105);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](4, "span", 106);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 123);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_7_span_1_Template, 2, 2, "span", 103)(2, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_7_span_2_Template, 2, 2, "span", 104)(3, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_7_span_3_Template, 2, 1, "span", 104);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](4, "span", 105);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -13089,7 +13069,7 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_8_div_4_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 115);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 114);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -13102,7 +13082,7 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_8_div_5_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 116);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 115);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -13114,12 +13094,12 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_8_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 125);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 124);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵnamespaceSVG"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 126);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 127)(3, "rect", 128);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 125);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 126)(3, "rect", 127);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](4, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_8_div_4_Template, 2, 1, "div", 113)(5, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_8_div_5_Template, 2, 1, "div", 114);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](4, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_8_div_4_Template, 2, 1, "div", 112)(5, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_8_div_5_Template, 2, 1, "div", 113);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -13134,8 +13114,8 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_9_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 129);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](1, "span", 106);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 128);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](1, "span", 105);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -13147,10 +13127,10 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_10_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 130);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 129);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵnamespaceSVG"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 126);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 131)(3, "rect", 132);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 125);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 130)(3, "rect", 131);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]()();
   }
   if (rf & 2) {
@@ -13160,8 +13140,8 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_11_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 133);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](1, "span", 106);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 132);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](1, "span", 105);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -13173,10 +13153,10 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_12_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 134);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 133);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵnamespaceSVG"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 126);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 131)(3, "rect", 132);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 125);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 130)(3, "rect", 131);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]()();
   }
   if (rf & 2) {
@@ -13186,8 +13166,8 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 90);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_1_Template, 5, 13, "span", 91)(2, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_2_Template, 6, 5, "span", 92)(3, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_3_Template, 5, 13, "span", 93)(4, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_4_Template, 6, 5, "span", 94)(5, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_5_Template, 5, 13, "span", 95)(6, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_6_Template, 6, 5, "span", 96)(7, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_7_Template, 5, 13, "span", 97)(8, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_8_Template, 6, 5, "span", 98)(9, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_9_Template, 2, 10, "span", 99)(10, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_10_Template, 4, 3, "span", 100)(11, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_11_Template, 2, 10, "span", 101)(12, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_12_Template, 4, 3, "span", 102);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div");
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_1_Template, 5, 13, "span", 90)(2, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_2_Template, 6, 5, "span", 91)(3, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_3_Template, 5, 13, "span", 92)(4, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_4_Template, 6, 5, "span", 93)(5, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_5_Template, 5, 13, "span", 94)(6, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_6_Template, 6, 5, "span", 95)(7, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_7_Template, 5, 13, "span", 96)(8, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_8_Template, 6, 5, "span", 97)(9, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_9_Template, 2, 10, "span", 98)(10, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_10_Template, 4, 3, "span", 99)(11, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_11_Template, 2, 10, "span", 100)(12, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_12_Template, 4, 3, "span", 101);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -13237,7 +13217,7 @@ function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1
 function GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_Template(rf, ctx) {
   if (rf & 1) {
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 24);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_1_Template, 11, 9, "div", 25)(2, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_Template, 3, 2, "div", 26);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_1_Template, 10, 8, "div", 25)(2, GridCoachUsingTableComponent_div_1_div_4_tr_8_ng_container_1_td_1_div_1_div_2_Template, 3, 2, "div", 26);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -13900,7 +13880,7 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_1_span_1_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 106);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -13913,7 +13893,7 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_1_span_2_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 108);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -13938,9 +13918,9 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_1_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 103);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_1_span_1_Template, 2, 2, "span", 104)(2, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_1_span_2_Template, 2, 2, "span", 105)(3, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_1_span_3_Template, 2, 1, "span", 58);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](4, "span", 106);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 102);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_1_span_1_Template, 2, 2, "span", 103)(2, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_1_span_2_Template, 2, 2, "span", 104)(3, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_1_span_3_Template, 2, 1, "span", 58);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](4, "span", 105);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -13959,7 +13939,7 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_2_div_4_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 115);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 114);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -13972,7 +13952,7 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_2_div_5_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 116);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 115);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -13984,12 +13964,12 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_2_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 109);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 108);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵnamespaceSVG"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 110);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 111)(3, "rect", 112);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 109);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 110)(3, "rect", 111);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](4, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_2_div_4_Template, 2, 1, "div", 113)(5, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_2_div_5_Template, 2, 1, "div", 114);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](4, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_2_div_4_Template, 2, 1, "div", 112)(5, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_2_div_5_Template, 2, 1, "div", 113);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -14004,7 +13984,7 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_3_span_1_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 106);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -14017,7 +13997,7 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_3_span_2_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 108);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -14030,7 +14010,7 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_3_span_3_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 108);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -14042,9 +14022,9 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_3_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 117);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_3_span_1_Template, 2, 2, "span", 104)(2, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_3_span_2_Template, 2, 2, "span", 105)(3, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_3_span_3_Template, 2, 1, "span", 105);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](4, "span", 106);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 116);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_3_span_1_Template, 2, 2, "span", 103)(2, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_3_span_2_Template, 2, 2, "span", 104)(3, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_3_span_3_Template, 2, 1, "span", 104);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](4, "span", 105);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -14063,7 +14043,7 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_4_div_4_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 115);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 114);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -14076,7 +14056,7 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_4_div_5_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 116);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 115);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -14088,12 +14068,12 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_4_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 118);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 117);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵnamespaceSVG"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 119);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 120)(3, "rect", 121);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 118);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 119)(3, "rect", 120);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](4, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_4_div_4_Template, 2, 1, "div", 113)(5, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_4_div_5_Template, 2, 1, "div", 114);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](4, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_4_div_4_Template, 2, 1, "div", 112)(5, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_4_div_5_Template, 2, 1, "div", 113);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -14108,7 +14088,7 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_5_span_1_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 106);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -14121,7 +14101,7 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_5_span_2_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 108);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -14134,7 +14114,7 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_5_span_3_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 108);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -14146,9 +14126,9 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_5_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 122);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_5_span_1_Template, 2, 2, "span", 104)(2, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_5_span_2_Template, 2, 2, "span", 105)(3, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_5_span_3_Template, 2, 1, "span", 105);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](4, "span", 106);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 121);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_5_span_1_Template, 2, 2, "span", 103)(2, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_5_span_2_Template, 2, 2, "span", 104)(3, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_5_span_3_Template, 2, 1, "span", 104);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](4, "span", 105);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -14167,7 +14147,7 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_6_div_4_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 115);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 114);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -14180,7 +14160,7 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_6_div_5_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 116);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 115);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -14192,12 +14172,12 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_6_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 123);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 122);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵnamespaceSVG"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 110);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 111)(3, "rect", 112);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 109);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 110)(3, "rect", 111);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](4, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_6_div_4_Template, 2, 1, "div", 113)(5, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_6_div_5_Template, 2, 1, "div", 114);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](4, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_6_div_4_Template, 2, 1, "div", 112)(5, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_6_div_5_Template, 2, 1, "div", 113);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -14212,7 +14192,7 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_7_span_1_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 106);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -14225,7 +14205,7 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_7_span_2_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 108);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -14238,7 +14218,7 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_7_span_3_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 108);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 107);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -14250,9 +14230,9 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_7_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 124);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_7_span_1_Template, 2, 2, "span", 104)(2, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_7_span_2_Template, 2, 2, "span", 105)(3, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_7_span_3_Template, 2, 1, "span", 105);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](4, "span", 106);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 123);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_7_span_1_Template, 2, 2, "span", 103)(2, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_7_span_2_Template, 2, 2, "span", 104)(3, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_7_span_3_Template, 2, 1, "span", 104);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](4, "span", 105);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -14271,7 +14251,7 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_8_div_4_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 115);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 114);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -14284,7 +14264,7 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_8_div_5_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 116);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 115);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
@@ -14296,12 +14276,12 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_8_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 125);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 124);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵnamespaceSVG"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 126);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 127)(3, "rect", 128);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 125);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 126)(3, "rect", 127);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](4, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_8_div_4_Template, 2, 1, "div", 113)(5, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_8_div_5_Template, 2, 1, "div", 114);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](4, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_8_div_4_Template, 2, 1, "div", 112)(5, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_8_div_5_Template, 2, 1, "div", 113);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -14316,8 +14296,8 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_9_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 129);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](1, "span", 106);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 128);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](1, "span", 105);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -14329,10 +14309,10 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_10_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 130);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 129);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵnamespaceSVG"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 126);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 131)(3, "rect", 132);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 125);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 130)(3, "rect", 131);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]()();
   }
   if (rf & 2) {
@@ -14342,8 +14322,8 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_11_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 133);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](1, "span", 106);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 132);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](1, "span", 105);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -14355,10 +14335,10 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_12_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 134);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "span", 133);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵnamespaceSVG"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 126);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 131)(3, "rect", 132);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](1, "svg", 125);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelement"](2, "rect", 130)(3, "rect", 131);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]()();
   }
   if (rf & 2) {
@@ -14368,8 +14348,8 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 90);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_1_Template, 5, 13, "span", 91)(2, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_2_Template, 6, 5, "span", 92)(3, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_3_Template, 5, 13, "span", 93)(4, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_4_Template, 6, 5, "span", 94)(5, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_5_Template, 5, 13, "span", 95)(6, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_6_Template, 6, 5, "span", 96)(7, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_7_Template, 5, 13, "span", 97)(8, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_8_Template, 6, 5, "span", 98)(9, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_9_Template, 2, 10, "span", 99)(10, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_10_Template, 4, 3, "span", 100)(11, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_11_Template, 2, 10, "span", 101)(12, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_12_Template, 4, 3, "span", 102);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div");
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](1, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_1_Template, 5, 13, "span", 90)(2, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_2_Template, 6, 5, "span", 91)(3, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_3_Template, 5, 13, "span", 92)(4, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_4_Template, 6, 5, "span", 93)(5, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_5_Template, 5, 13, "span", 94)(6, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_6_Template, 6, 5, "span", 95)(7, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_7_Template, 5, 13, "span", 96)(8, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_8_Template, 6, 5, "span", 97)(9, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_9_Template, 2, 10, "span", 98)(10, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_10_Template, 4, 3, "span", 99)(11, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_11_Template, 2, 10, "span", 100)(12, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_ng_container_1_td_1_div_1_div_2_div_2_span_12_Template, 4, 3, "span", 101);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -14494,10 +14474,10 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_Template(rf, ctx) {
 }
 function GridCoachUsingTableComponent_div_1_div_4_div_9_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 136)(1, "ion-col")(2, "div");
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 135)(1, "ion-col")(2, "div");
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtext"](3);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](4, "div", 12)(5, "table", 137)(6, "tbody");
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](4, "div", 12)(5, "table", 136)(6, "tbody");
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](7, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_7_Template, 6, 3, "tr", 14)(8, GridCoachUsingTableComponent_div_1_div_4_div_9_tr_8_Template, 2, 3, "tr", 15);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]()()()()();
   }
@@ -14513,12 +14493,12 @@ function GridCoachUsingTableComponent_div_1_div_4_div_9_Template(rf, ctx) {
 }
 function GridCoachUsingTableComponent_div_1_div_4_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 135)(1, "div", 136)(2, "ion-col");
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "div", 134)(1, "div", 135)(2, "ion-col");
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](3, GridCoachUsingTableComponent_div_1_div_4_div_3_Template, 2, 1, "div", 14);
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](4, "div", 12)(5, "table", 137)(6, "tbody");
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](4, "div", 12)(5, "table", 136)(6, "tbody");
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](7, GridCoachUsingTableComponent_div_1_div_4_tr_7_Template, 6, 3, "tr", 14)(8, GridCoachUsingTableComponent_div_1_div_4_tr_8_Template, 2, 3, "tr", 15);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]()()()()();
-    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](9, GridCoachUsingTableComponent_div_1_div_4_div_9_Template, 9, 3, "div", 138);
+    _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵtemplate"](9, GridCoachUsingTableComponent_div_1_div_4_div_9_Template, 9, 3, "div", 137);
     _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
@@ -15037,6 +15017,10 @@ class GridCoachUsingTableComponent {
   }
   belongsToDeck(seat, berthType) {
     if (!seat) {
+      return true;
+    }
+    // Roof exit always belongs to the upper deck, whatever its gangway_type says
+    if (seat.number === 'ROOF_EXIT' && berthType === 'upper') {
       return true;
     }
     const otherDeck = berthType === 'lower' ? 'upper' : 'lower';
@@ -15595,7 +15579,7 @@ _GridCoachUsingTableComponent.ɵcmp = /*@__PURE__*/_angular_core__WEBPACK_IMPORT
   features: [_angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵNgOnChangesFeature"]],
   decls: 2,
   vars: 6,
-  consts: [[3, "ngClass", "scrollY"], ["style", "height: 90%;overflow: scroll;background-color: var(--viewBgColor)", 4, "ngIf"], [2, "height", "90%", "overflow", "scroll", "background-color", "var(--viewBgColor)"], ["class", "infoIcon", 4, "ngIf"], ["class", "shyamoli-infoIcon", 4, "ngIf"], ["class", "coach-container", 4, "ngIf"], ["style", "display: flex; padding: 12px; overflow-x: auto; margin-bottom:75px", 3, "ngClass", 4, "ngIf"], [1, "infoIcon"], ["src", "assets/icon/Info.svg", 3, "click"], [1, "shyamoli-infoIcon"], ["name", "information-circle-outline", 3, "click"], [1, "coach-container"], [1, "coach-table-wrapper"], [1, "coach-table"], [4, "ngIf"], ["class", "coach-row", 3, "display", 4, "ngFor", "ngForOf"], ["colspan", "1000"], [1, "stearingCenter"], ["src", "././assets/icon/stearing.svg", "alt", "", 1, "stearing-icon-position"], [1, "coach-row"], [4, "ngFor", "ngForOf"], ["class", "seat-cell", 3, "class", "ngClass", "display", "width", "height", "click", 4, "ngIf"], [1, "seat-cell", 3, "click", "ngClass"], ["class", "seat-content", 4, "ngIf"], [1, "seat-content"], ["class", "gangway-element", 4, "ngIf"], ["class", "seat-element", 4, "ngIf"], [1, "gangway-element"], [1, "gangway-line", "gangway_aminities_icons"], ["style", "margin-right: 24px;", 4, "ngIf"], [2, "margin-right", "24px"], ["src", "././assets/icon/emergency_exit.png", "alt", "Emergency Exit", 1, "seat_icons_exit"], ["src", "././assets/icon/emergency_exit.png", "alt", "Emergency Exit", 1, "seat_icons"], ["src", "././assets/icon/smoking_area.png", "alt", "Smoking Area", 1, "seat_icons"], ["src", "././assets/icon/wash_room.png", "alt", "Wash Room", 1, "seat_icons"], ["src", "././assets/icon/restaurant.png", "alt", "Restaurant", 1, "seat_icons"], ["src", "././assets/icon/television.png", "alt", "Television", 1, "seat_icons"], ["src", "././assets/icon/ic_driver_icon.SVG", "alt", "Driver", 1, "seat_icons", 2, "margin-right", "5px"], ["src", "././assets/icon/stair.png", "alt", "Stairs", 1, "seat_icons"], ["src", "././assets/icon/roof_exit_icon.svg", "alt", "Roof Exit", 1, "roof_exit_icon"], [1, "seat-element"], ["class", "regular-seat", 3, "ngClass", 4, "ngIf"], ["class", "berth-seat", 3, "class", 4, "ngIf"], [1, "regular-seat", 3, "ngClass"], ["class", "cur_point seat", 4, "ngIf"], ["class", "cur_point seat", "style", "width: 32px;", 4, "ngIf"], ["class", "cur_point seat selected", 4, "ngIf"], ["class", "cur_point seat selected", "style", "width: 32px;", 4, "ngIf"], ["class", "cur_point seat gents", 4, "ngIf"], ["class", "cur_point seat gents", "style", "width: 32px;", 4, "ngIf"], ["class", "cur_point seat ladies", 4, "ngIf"], ["class", "cur_point seat ladies", "style", "width: 32px;", 4, "ngIf"], ["class", "cur_point seat ladies-reserved", 4, "ngIf"], ["class", "cur_point seat ladies-reserved", "style", "width: 32px;", 4, "ngIf"], ["class", "cur_point seat reserved", 4, "ngIf"], ["class", "cur_point seat reserved", "style", "width: 32px;", 4, "ngIf"], [1, "cur_point", "seat"], ["style", "font-size: 10px;padding-top: 2px;background: transparent;", 4, "ngIf"], ["style", "font-size: 10px;padding-top: 2px;background: transparent;", "class", "shyamoli-price", 4, "ngIf"], [2, "font-size", "10px", "padding-top", "2px", "background", "transparent"], [1, "shyamoli-price", 2, "font-size", "10px", "padding-top", "2px", "background", "transparent"], [1, "cur_point", "seat", 2, "width", "32px"], ["width", "40", "height", "40", "viewBox", "0 0 46 44", "fill", "none", "xmlns", "http://www.w3.org/2000/svg"], ["x", "3.5", "y", "0.5", "width", "39", "height", "39", "rx", "3.5", "stroke", "#2D2D2D"], ["d", "M45 39V20.5C45 19.1193 43.8807 18 42.5 18C41.1193 18 40 19.1193 40 20.5V34.7639C40 36.2507 38.3937 37.3097 36.9708 36.8786C34.1582 36.0265 29.4345 35 23 35C16.5655 35 11.8418 36.0265 9.02922 36.8786C7.60632 37.3097 6 36.2507 6 34.7639V20.5C6 19.1193 4.88071 18 3.5 18C2.11929 18 1 20.5V39C1 41.2091 2.79086 43 5 43H6.5H9H12H15H17.5H23H28.5H31H34H37H39.5H41C43.2091 43 45 41.2091 45 39Z", "fill", "#fff", "stroke", "#2D2D2D"], ["class", "our-bus-svg-text", 4, "ngIf"], [1, "our-bus-svg-text"], [1, "cur_point", "seat", "selected"], ["style", "font-size: 10px;padding-top: 2px;", 4, "ngIf"], ["style", "font-size: 10px;padding-top: 2px;", "class", "shyamoli-price", 4, "ngIf"], [2, "font-size", "10px", "padding-top", "2px"], [1, "shyamoli-price", 2, "font-size", "10px", "padding-top", "2px"], [1, "cur_point", "seat", "selected", 2, "width", "32px"], ["width", "40", "height", "40", "viewBox", "0 0 46 44", "fill", "#4CAF5040", "xmlns", "http://www.w3.org/2000/svg"], ["x", "3.5", "y", "0.5", "width", "39", "height", "39", "rx", "3.5", "stroke", "#4CAF50"], ["d", "M45 39V20.5C45 19.1193 43.8807 18 42.5 18C41.1193 18 40 19.1193 40 20.5V34.7639C40 36.2507 38.3937 37.3097 36.9708 36.8786C34.1582 36.0265 29.4345 35 23 35C16.5655 35 11.8418 36.0265 9.02922 36.8786C7.60632 37.3097 6 36.2507 6 34.7639V20.5C6 19.1193 4.88071 18 3.5 18C2.11929 18 1 19.1193 1 20.5V39C1 41.2091 2.79086 43 5 43H6.5H9H12H15H17.5H23H28.5H31H34H37H39.5H41C43.2091 43 45 41.2091 45 39Z", "fill", "#4CAF50", "stroke", "#4CAF50"], [1, "cur_point", "seat", "gents"], [1, "cur_point", "seat", "gents", 2, "width", "32px"], ["d", "M45 39V20.5C45 19.1193 43.8807 18 42.5 18C41.1193 18 40 19.1193 40 20.5V34.7639C40 36.2507 38.3937 37.3097 36.9708 36.8786C34.1582 36.0265 29.4345 35 23 35C16.5655 35 11.8418 36.0265 9.02922 36.8786C7.60632 37.3097 6 36.2507 6 34.7639V20.5C6 19.1193 4.88071 18 3.5 18C2.11929 18 1 19.1193 1 20.5V39C1 41.2091 2.79086 43 5 43H6.5H9H12H15H17.5H23H28.5H31H34H37H39.5H41C43.2091 43 45 41.2091 45 39Z", "fill", "#fff", "stroke", "#2D2D2D"], [1, "cur_point", "seat", "ladies"], [1, "cur_point", "seat", "ladies", 2, "width", "32px"], ["x", "3.5", "y", "0.5", "width", "39", "height", "39", "rx", "3.5", "stroke", "#D7008F"], ["d", "M45 39V20.5C45 19.1193 43.8807 18 42.5 18C41.1193 18 40 19.1193 40 20.5V34.7639C40 36.2507 38.3937 37.3097 36.9708 36.8786C34.1582 36.0265 29.4345 35 23 35C16.5655 35 11.8418 36.0265 9.02922 36.8786C7.60632 37.3097 6 36.2507 6 34.7639V20.5C6 19.1193 4.88071 18 3.5 18C2.11929 18 1 19.1193 1 20.5V39C1 41.2091 2.79086 43 5 43H6.5H9H12H15H17.5H23H28.5H31H34H37H39.5H41C43.2091 43 45 41.2091 45 39Z", "fill", "#fff", "stroke", "#D7008F"], [1, "cur_point", "seat", "ladies-reserved"], [1, "cur_point", "seat", "ladies-reserved", 2, "width", "32px"], [2, "width", "40", "height", "40"], ["x", "3.5", "y", "0.5", "width", "39", "height", "39", "rx", "3.5", "stroke", "#D9D9D9"], ["d", "M45 39V20.5C45 19.1193 43.8807 18 42.5 18C41.1193 18 40 19.1193 40 20.5V34.7639C40 36.2507 38.3937 37.3097 36.9708 36.8786C34.1582 36.0265 29.4345 35 23 35C16.5655 35 11.8418 36.0265 9.02922 36.8786C7.60632 37.3097 6 36.2507 6 34.7639V20.5C6 19.1193 4.88071 18 3.5 18C2.11929 18 1 19.1193 1 20.5V39C1 41.2091 2.79086 43 5 43H6.5H9H12H15H17.5H23H28.5H31H34H37H39.5H41C43.2091 43 45 41.2091 45 39Z", "fill", "#fff", "stroke", "#D9D9D9"], [1, "cur_point", "seat", "reserved"], [1, "cur_point", "seat", "reserved", 2, "width", "32px"], [1, "berth-seat"], ["class", "cur_point sleeper", 3, "ngClass", "ngStyle", 4, "ngIf"], ["class", "cur_point sleeper", "style", "border: none;width: 40px;", 3, "ngClass", 4, "ngIf"], ["class", "cur_point sleeper selected", 3, "ngClass", "ngStyle", 4, "ngIf"], ["class", "cur_point sleeper selected", "style", "width: 40px;background-color: #fff; border: none;", 3, "ngClass", 4, "ngIf"], ["class", "cur_point sleeper gents", 3, "ngClass", "ngStyle", 4, "ngIf"], ["class", "cur_point sleeper gents", "style", "width: 40px;background-color: #fff; border: none;", 3, "ngClass", 4, "ngIf"], ["class", "cur_point sleeper ladies", 3, "ngClass", "ngStyle", 4, "ngIf"], ["class", "cur_point sleeper ladies", "style", "width: 40px;background-color: #fff; border: none;", 3, "ngClass", 4, "ngIf"], ["class", "cur_point sleeper ladies-reserved", 3, "ngClass", "ngStyle", 4, "ngIf"], ["class", "cur_point sleeper ladies-reserved", "style", "width: 40px;background-color: #fff; border: none;", 3, "ngClass", 4, "ngIf"], ["class", "cur_point sleeper reserved", 3, "ngClass", "ngStyle", 4, "ngIf"], ["class", "cur_point sleeper reserved", "style", "width: 40px;background-color: #fff; border: none;", 3, "ngClass", 4, "ngIf"], [1, "cur_point", "sleeper", 3, "ngClass", "ngStyle"], ["style", "font-size: 10px;border: none;position: relative;top: 30%;background: transparent;display: contents;", 4, "ngIf"], ["style", "font-size: 10px;border: none;position: relative;top: 30%;background: transparent;display: contents;", "class", "shyamoli-price", 4, "ngIf"], [3, "ngStyle"], [2, "font-size", "10px", "border", "none", "position", "relative", "top", "30%", "background", "transparent", "display", "contents"], [1, "shyamoli-price", 2, "font-size", "10px", "border", "none", "position", "relative", "top", "30%", "background", "transparent", "display", "contents"], [1, "cur_point", "sleeper", 2, "border", "none", "width", "40px", 3, "ngClass"], ["width", "40", "height", "90", "viewBox", "0 0 40 90", "fill", "none", "xmlns", "http://www.w3.org/2000/svg"], ["x", "0.5", "y", "0.5", "width", "39", "height", "87", "rx", "3.5", "stroke", "#2D2D2D"], ["x", "12.5", "y", "64.5", "width", "15", "height", "3", "rx", "1.5", "stroke", "#2D2D2D"], ["class", "our-bus-svg-text-slepper", 4, "ngIf"], ["class", "our-bus-svg-text-slepper", "style", "left: 52% !important", 4, "ngIf"], [1, "our-bus-svg-text-slepper"], [1, "our-bus-svg-text-slepper", 2, "left", "52% !important"], [1, "cur_point", "sleeper", "selected", 3, "ngClass", "ngStyle"], [1, "cur_point", "sleeper", "selected", 2, "width", "40px", "background-color", "#fff", "border", "none", 3, "ngClass"], ["width", "40", "height", "90", "viewBox", "0 0 40 90", "fill", "#4CAF5040", "xmlns", "http://www.w3.org/2000/svg"], ["x", "0.5", "y", "0.5", "width", "39", "height", "87", "rx", "3.5", "stroke", "#4CAF50"], ["x", "12.5", "y", "64.5", "width", "15", "height", "3", "rx", "1.5", "stroke", "#4CAF50"], [1, "cur_point", "sleeper", "gents", 3, "ngClass", "ngStyle"], [1, "cur_point", "sleeper", "gents", 2, "width", "40px", "background-color", "#fff", "border", "none", 3, "ngClass"], [1, "cur_point", "sleeper", "ladies", 3, "ngClass", "ngStyle"], [1, "cur_point", "sleeper", "ladies", 2, "width", "40px", "background-color", "#fff", "border", "none", 3, "ngClass"], ["width", "40", "height", "90", "viewBox", "0 0 40 90", "fill", "#fff", "xmlns", "http://www.w3.org/2000/svg"], ["x", "0.5", "y", "0.5", "width", "39", "height", "87", "rx", "3.5", "stroke", "#D7008F"], ["x", "12.5", "y", "64.5", "width", "15", "height", "3", "rx", "1.5", "stroke", "#D7008F"], [1, "cur_point", "sleeper", "ladies-reserved", 3, "ngClass", "ngStyle"], [1, "cur_point", "sleeper", "ladies-reserved", 2, "width", "40px", "background-color", "#fff", "border", "none", 3, "ngClass"], ["x", "0.5", "y", "0.5", "width", "39", "height", "87", "rx", "3.5", "stroke", "#D9D9D9"], ["x", "12.5", "y", "64.5", "width", "15", "height", "3", "rx", "1.5", "stroke", "#D9D9D9"], [1, "cur_point", "sleeper", "reserved", 3, "ngClass", "ngStyle"], [1, "cur_point", "sleeper", "reserved", 2, "width", "40px", "background-color", "#fff", "border", "none", 3, "ngClass"], [2, "display", "flex", "padding", "12px", "overflow-x", "auto", "margin-bottom", "75px", 3, "ngClass"], [1, "coach-container-single-view"], [1, "coach-table-single-view"], ["class", "coach-container-single-view", 4, "ngIf"]],
+  consts: [[3, "ngClass", "scrollY"], ["style", "height: 90%;overflow: scroll;background-color: var(--viewBgColor)", 4, "ngIf"], [2, "height", "90%", "overflow", "scroll", "background-color", "var(--viewBgColor)"], ["class", "infoIcon", 4, "ngIf"], ["class", "shyamoli-infoIcon", 4, "ngIf"], ["class", "coach-container", 4, "ngIf"], ["style", "display: flex; padding: 12px; overflow-x: auto; margin-bottom:75px", 3, "ngClass", 4, "ngIf"], [1, "infoIcon"], ["src", "assets/icon/Info.svg", 3, "click"], [1, "shyamoli-infoIcon"], ["name", "information-circle-outline", 3, "click"], [1, "coach-container"], [1, "coach-table-wrapper"], [1, "coach-table"], [4, "ngIf"], ["class", "coach-row", 3, "display", 4, "ngFor", "ngForOf"], ["colspan", "1000"], [1, "stearingCenter"], ["src", "././assets/icon/stearing.svg", "alt", "", 1, "stearing-icon-position"], [1, "coach-row"], [4, "ngFor", "ngForOf"], ["class", "seat-cell", 3, "class", "ngClass", "display", "width", "height", "click", 4, "ngIf"], [1, "seat-cell", 3, "click", "ngClass"], ["class", "seat-content", 4, "ngIf"], [1, "seat-content"], ["class", "gangway-element", 4, "ngIf"], ["class", "seat-element", 4, "ngIf"], [1, "gangway-element"], [1, "gangway-line", "gangway_aminities_icons"], ["style", "margin-right: 24px;", 4, "ngIf"], [2, "margin-right", "24px"], ["src", "././assets/icon/emergency_exit.png", "alt", "Emergency Exit", 1, "seat_icons_exit"], ["src", "././assets/icon/emergency_exit.png", "alt", "Emergency Exit", 1, "seat_icons"], ["src", "././assets/icon/smoking_area.png", "alt", "Smoking Area", 1, "seat_icons"], ["src", "././assets/icon/wash_room.png", "alt", "Wash Room", 1, "seat_icons"], ["src", "././assets/icon/restaurant.png", "alt", "Restaurant", 1, "seat_icons"], ["src", "././assets/icon/television.png", "alt", "Television", 1, "seat_icons"], ["src", "././assets/icon/ic_driver_icon.SVG", "alt", "Driver", 1, "seat_icons", 2, "margin-right", "5px"], ["src", "././assets/icon/stair.png", "alt", "Stairs", 1, "seat_icons"], ["src", "././assets/icon/roof_exit_icon.svg", "alt", "Roof Exit", 1, "roof_exit_icon"], [1, "seat-element"], ["class", "regular-seat", 3, "ngClass", 4, "ngIf"], [3, "class", 4, "ngIf"], [1, "regular-seat", 3, "ngClass"], ["class", "cur_point seat", 4, "ngIf"], ["class", "cur_point seat", "style", "width: 32px;", 4, "ngIf"], ["class", "cur_point seat selected", 4, "ngIf"], ["class", "cur_point seat selected", "style", "width: 32px;", 4, "ngIf"], ["class", "cur_point seat gents", 4, "ngIf"], ["class", "cur_point seat gents", "style", "width: 32px;", 4, "ngIf"], ["class", "cur_point seat ladies", 4, "ngIf"], ["class", "cur_point seat ladies", "style", "width: 32px;", 4, "ngIf"], ["class", "cur_point seat ladies-reserved", 4, "ngIf"], ["class", "cur_point seat ladies-reserved", "style", "width: 32px;", 4, "ngIf"], ["class", "cur_point seat reserved", 4, "ngIf"], ["class", "cur_point seat reserved", "style", "width: 32px;", 4, "ngIf"], [1, "cur_point", "seat"], ["style", "font-size: 10px;padding-top: 2px;background: transparent;", 4, "ngIf"], ["style", "font-size: 10px;padding-top: 2px;background: transparent;", "class", "shyamoli-price", 4, "ngIf"], [2, "font-size", "10px", "padding-top", "2px", "background", "transparent"], [1, "shyamoli-price", 2, "font-size", "10px", "padding-top", "2px", "background", "transparent"], [1, "cur_point", "seat", 2, "width", "32px"], ["width", "40", "height", "40", "viewBox", "0 0 46 44", "fill", "none", "xmlns", "http://www.w3.org/2000/svg"], ["x", "3.5", "y", "0.5", "width", "39", "height", "39", "rx", "3.5", "stroke", "#2D2D2D"], ["d", "M45 39V20.5C45 19.1193 43.8807 18 42.5 18C41.1193 18 40 19.1193 40 20.5V34.7639C40 36.2507 38.3937 37.3097 36.9708 36.8786C34.1582 36.0265 29.4345 35 23 35C16.5655 35 11.8418 36.0265 9.02922 36.8786C7.60632 37.3097 6 36.2507 6 34.7639V20.5C6 19.1193 4.88071 18 3.5 18C2.11929 18 1 20.5V39C1 41.2091 2.79086 43 5 43H6.5H9H12H15H17.5H23H28.5H31H34H37H39.5H41C43.2091 43 45 41.2091 45 39Z", "fill", "#fff", "stroke", "#2D2D2D"], ["class", "our-bus-svg-text", 4, "ngIf"], [1, "our-bus-svg-text"], [1, "cur_point", "seat", "selected"], ["style", "font-size: 10px;padding-top: 2px;", 4, "ngIf"], ["style", "font-size: 10px;padding-top: 2px;", "class", "shyamoli-price", 4, "ngIf"], [2, "font-size", "10px", "padding-top", "2px"], [1, "shyamoli-price", 2, "font-size", "10px", "padding-top", "2px"], [1, "cur_point", "seat", "selected", 2, "width", "32px"], ["width", "40", "height", "40", "viewBox", "0 0 46 44", "fill", "#4CAF5040", "xmlns", "http://www.w3.org/2000/svg"], ["x", "3.5", "y", "0.5", "width", "39", "height", "39", "rx", "3.5", "stroke", "#4CAF50"], ["d", "M45 39V20.5C45 19.1193 43.8807 18 42.5 18C41.1193 18 40 19.1193 40 20.5V34.7639C40 36.2507 38.3937 37.3097 36.9708 36.8786C34.1582 36.0265 29.4345 35 23 35C16.5655 35 11.8418 36.0265 9.02922 36.8786C7.60632 37.3097 6 36.2507 6 34.7639V20.5C6 19.1193 4.88071 18 3.5 18C2.11929 18 1 19.1193 1 20.5V39C1 41.2091 2.79086 43 5 43H6.5H9H12H15H17.5H23H28.5H31H34H37H39.5H41C43.2091 43 45 41.2091 45 39Z", "fill", "#4CAF50", "stroke", "#4CAF50"], [1, "cur_point", "seat", "gents"], [1, "cur_point", "seat", "gents", 2, "width", "32px"], ["d", "M45 39V20.5C45 19.1193 43.8807 18 42.5 18C41.1193 18 40 19.1193 40 20.5V34.7639C40 36.2507 38.3937 37.3097 36.9708 36.8786C34.1582 36.0265 29.4345 35 23 35C16.5655 35 11.8418 36.0265 9.02922 36.8786C7.60632 37.3097 6 36.2507 6 34.7639V20.5C6 19.1193 4.88071 18 3.5 18C2.11929 18 1 19.1193 1 20.5V39C1 41.2091 2.79086 43 5 43H6.5H9H12H15H17.5H23H28.5H31H34H37H39.5H41C43.2091 43 45 41.2091 45 39Z", "fill", "#fff", "stroke", "#2D2D2D"], [1, "cur_point", "seat", "ladies"], [1, "cur_point", "seat", "ladies", 2, "width", "32px"], ["x", "3.5", "y", "0.5", "width", "39", "height", "39", "rx", "3.5", "stroke", "#D7008F"], ["d", "M45 39V20.5C45 19.1193 43.8807 18 42.5 18C41.1193 18 40 19.1193 40 20.5V34.7639C40 36.2507 38.3937 37.3097 36.9708 36.8786C34.1582 36.0265 29.4345 35 23 35C16.5655 35 11.8418 36.0265 9.02922 36.8786C7.60632 37.3097 6 36.2507 6 34.7639V20.5C6 19.1193 4.88071 18 3.5 18C2.11929 18 1 19.1193 1 20.5V39C1 41.2091 2.79086 43 5 43H6.5H9H12H15H17.5H23H28.5H31H34H37H39.5H41C43.2091 43 45 41.2091 45 39Z", "fill", "#fff", "stroke", "#D7008F"], [1, "cur_point", "seat", "ladies-reserved"], [1, "cur_point", "seat", "ladies-reserved", 2, "width", "32px"], [2, "width", "40", "height", "40"], ["x", "3.5", "y", "0.5", "width", "39", "height", "39", "rx", "3.5", "stroke", "#D9D9D9"], ["d", "M45 39V20.5C45 19.1193 43.8807 18 42.5 18C41.1193 18 40 19.1193 40 20.5V34.7639C40 36.2507 38.3937 37.3097 36.9708 36.8786C34.1582 36.0265 29.4345 35 23 35C16.5655 35 11.8418 36.0265 9.02922 36.8786C7.60632 37.3097 6 36.2507 6 34.7639V20.5C6 19.1193 4.88071 18 3.5 18C2.11929 18 1 19.1193 1 20.5V39C1 41.2091 2.79086 43 5 43H6.5H9H12H15H17.5H23H28.5H31H34H37H39.5H41C43.2091 43 45 41.2091 45 39Z", "fill", "#fff", "stroke", "#D9D9D9"], [1, "cur_point", "seat", "reserved"], [1, "cur_point", "seat", "reserved", 2, "width", "32px"], ["class", "cur_point sleeper", 3, "ngClass", "ngStyle", 4, "ngIf"], ["class", "cur_point sleeper", "style", "border: none;width: 40px;", 3, "ngClass", 4, "ngIf"], ["class", "cur_point sleeper selected", 3, "ngClass", "ngStyle", 4, "ngIf"], ["class", "cur_point sleeper selected", "style", "width: 40px;background-color: #fff; border: none;", 3, "ngClass", 4, "ngIf"], ["class", "cur_point sleeper gents", 3, "ngClass", "ngStyle", 4, "ngIf"], ["class", "cur_point sleeper gents", "style", "width: 40px;background-color: #fff; border: none;", 3, "ngClass", 4, "ngIf"], ["class", "cur_point sleeper ladies", 3, "ngClass", "ngStyle", 4, "ngIf"], ["class", "cur_point sleeper ladies", "style", "width: 40px;background-color: #fff; border: none;", 3, "ngClass", 4, "ngIf"], ["class", "cur_point sleeper ladies-reserved", 3, "ngClass", "ngStyle", 4, "ngIf"], ["class", "cur_point sleeper ladies-reserved", "style", "width: 40px;background-color: #fff; border: none;", 3, "ngClass", 4, "ngIf"], ["class", "cur_point sleeper reserved", 3, "ngClass", "ngStyle", 4, "ngIf"], ["class", "cur_point sleeper reserved", "style", "width: 40px;background-color: #fff; border: none;", 3, "ngClass", 4, "ngIf"], [1, "cur_point", "sleeper", 3, "ngClass", "ngStyle"], ["style", "font-size: 10px;border: none;position: relative;top: 30%;background: transparent;display: contents;", 4, "ngIf"], ["style", "font-size: 10px;border: none;position: relative;top: 30%;background: transparent;display: contents;", "class", "shyamoli-price", 4, "ngIf"], [3, "ngStyle"], [2, "font-size", "10px", "border", "none", "position", "relative", "top", "30%", "background", "transparent", "display", "contents"], [1, "shyamoli-price", 2, "font-size", "10px", "border", "none", "position", "relative", "top", "30%", "background", "transparent", "display", "contents"], [1, "cur_point", "sleeper", 2, "border", "none", "width", "40px", 3, "ngClass"], ["width", "40", "height", "90", "viewBox", "0 0 40 90", "fill", "none", "xmlns", "http://www.w3.org/2000/svg"], ["x", "0.5", "y", "0.5", "width", "39", "height", "87", "rx", "3.5", "stroke", "#2D2D2D"], ["x", "12.5", "y", "64.5", "width", "15", "height", "3", "rx", "1.5", "stroke", "#2D2D2D"], ["class", "our-bus-svg-text-slepper", 4, "ngIf"], ["class", "our-bus-svg-text-slepper", "style", "left: 52% !important", 4, "ngIf"], [1, "our-bus-svg-text-slepper"], [1, "our-bus-svg-text-slepper", 2, "left", "52% !important"], [1, "cur_point", "sleeper", "selected", 3, "ngClass", "ngStyle"], [1, "cur_point", "sleeper", "selected", 2, "width", "40px", "background-color", "#fff", "border", "none", 3, "ngClass"], ["width", "40", "height", "90", "viewBox", "0 0 40 90", "fill", "#4CAF5040", "xmlns", "http://www.w3.org/2000/svg"], ["x", "0.5", "y", "0.5", "width", "39", "height", "87", "rx", "3.5", "stroke", "#4CAF50"], ["x", "12.5", "y", "64.5", "width", "15", "height", "3", "rx", "1.5", "stroke", "#4CAF50"], [1, "cur_point", "sleeper", "gents", 3, "ngClass", "ngStyle"], [1, "cur_point", "sleeper", "gents", 2, "width", "40px", "background-color", "#fff", "border", "none", 3, "ngClass"], [1, "cur_point", "sleeper", "ladies", 3, "ngClass", "ngStyle"], [1, "cur_point", "sleeper", "ladies", 2, "width", "40px", "background-color", "#fff", "border", "none", 3, "ngClass"], ["width", "40", "height", "90", "viewBox", "0 0 40 90", "fill", "#fff", "xmlns", "http://www.w3.org/2000/svg"], ["x", "0.5", "y", "0.5", "width", "39", "height", "87", "rx", "3.5", "stroke", "#D7008F"], ["x", "12.5", "y", "64.5", "width", "15", "height", "3", "rx", "1.5", "stroke", "#D7008F"], [1, "cur_point", "sleeper", "ladies-reserved", 3, "ngClass", "ngStyle"], [1, "cur_point", "sleeper", "ladies-reserved", 2, "width", "40px", "background-color", "#fff", "border", "none", 3, "ngClass"], ["x", "0.5", "y", "0.5", "width", "39", "height", "87", "rx", "3.5", "stroke", "#D9D9D9"], ["x", "12.5", "y", "64.5", "width", "15", "height", "3", "rx", "1.5", "stroke", "#D9D9D9"], [1, "cur_point", "sleeper", "reserved", 3, "ngClass", "ngStyle"], [1, "cur_point", "sleeper", "reserved", 2, "width", "40px", "background-color", "#fff", "border", "none", 3, "ngClass"], [2, "display", "flex", "padding", "12px", "overflow-x", "auto", "margin-bottom", "75px", 3, "ngClass"], [1, "coach-container-single-view"], [1, "coach-table-single-view"], ["class", "coach-container-single-view", 4, "ngIf"]],
   template: function GridCoachUsingTableComponent_Template(rf, ctx) {
     if (rf & 1) {
       _angular_core__WEBPACK_IMPORTED_MODULE_5__["ɵɵelementStart"](0, "ion-content", 0);
@@ -15609,7 +15593,7 @@ _GridCoachUsingTableComponent.ɵcmp = /*@__PURE__*/_angular_core__WEBPACK_IMPORT
     }
   },
   dependencies: [_angular_common__WEBPACK_IMPORTED_MODULE_8__.CommonModule, _angular_common__WEBPACK_IMPORTED_MODULE_8__.NgClass, _angular_common__WEBPACK_IMPORTED_MODULE_8__.NgForOf, _angular_common__WEBPACK_IMPORTED_MODULE_8__.NgIf, _angular_common__WEBPACK_IMPORTED_MODULE_8__.NgStyle, _ionic_angular__WEBPACK_IMPORTED_MODULE_7__.IonicModule, _ionic_angular__WEBPACK_IMPORTED_MODULE_7__.IonCol, _ionic_angular__WEBPACK_IMPORTED_MODULE_7__.IonContent, _ionic_angular__WEBPACK_IMPORTED_MODULE_7__.IonIcon, _angular_forms__WEBPACK_IMPORTED_MODULE_9__.FormsModule],
-  styles: ["\n\n.coach-layout-content[_ngcontent-%COMP%] {\n  --ion-background-color: #f8f9fa !important;\n  padding: 8px 16px 120px 16px; \n\n  overflow-y: auto;\n}\n\n.coach-layout-content-cbustheme[_ngcontent-%COMP%] {\n  --ion-background-color: #f8f9fa !important;\n  padding: 8px 16px 120px 16px; \n\n  height: 100vh;\n  overflow-y: auto;\n}\n\n.deck-segment[_ngcontent-%COMP%] {\n  margin-bottom: 15px; \n\n}\n.deck-segment[_ngcontent-%COMP%]   ion-segment-button[_ngcontent-%COMP%] {\n  --color: #666;\n  --color-checked: #fff;\n  --background-checked: #3880ff;\n  --border-radius: 8px;\n  font-weight: 500;\n}\n\n.coach-container[_ngcontent-%COMP%] {\n  background: white;\n  border-radius: 4px;\n  padding: 15px; \n\n  overflow-x: auto;\n  border: 1px solid #dddddd;\n  margin: 0 auto 10px auto; \n\n  min-height: -moz-fit-content;\n  min-height: fit-content; \n\n  width: -moz-fit-content;\n  width: fit-content; \n\n  max-width: calc(100vw - 32px); \n\n  display: flex;\n  justify-content: center;\n}\n\n.coach-table-wrapper[_ngcontent-%COMP%] {\n  width: -moz-fit-content;\n  width: fit-content; \n\n  overflow-x: visible; \n\n  display: flex;\n  justify-content: center; \n\n}\n\n.coach-table[_ngcontent-%COMP%] {\n  width: -moz-fit-content;\n  width: fit-content; \n\n  min-width: auto; \n\n  border-collapse: separate;\n  border-spacing: 2px;\n  background-color: #FFFFFF;\n  border-radius: 4px;\n  padding: 8px; \n\n  margin: 0;\n  table-layout: auto; \n\n}\n\n.coach-row[_ngcontent-%COMP%] {\n  height: auto;\n}\n\n.seat-cell[_ngcontent-%COMP%] {\n  padding: 1px;\n  text-align: center;\n  vertical-align: middle;\n  border: 1px solid transparent;\n  position: relative;\n  box-sizing: border-box;\n  min-width: -moz-fit-content;\n  min-width: fit-content; \n\n}\n\n.empty-cell[_ngcontent-%COMP%] {\n  width: 100%;\n  height: 100%;\n  background: transparent;\n  min-width: 20px; \n\n  min-height: 20px;\n}\n\n.seat-content[_ngcontent-%COMP%] {\n  width: 100%;\n  height: 100%;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  position: relative;\n}\n\n.seat-element[_ngcontent-%COMP%] {\n  width: 100%;\n  height: 100%;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  position: relative;\n}\n\n\n\n.gangway-element[_ngcontent-%COMP%] {\n  width: 100%;\n  height: 100%;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  min-width: 32px; \n\n}\n.gangway-element[_ngcontent-%COMP%]   .gangway-line[_ngcontent-%COMP%] {\n  width: 4px;\n  height: 100%;\n  background: linear-gradient(to bottom, #ddd 0%, #999 50%, #ddd 100%);\n  border-radius: 2px;\n  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);\n}\n\n\n\nspan.cur_point.sleeper[_ngcontent-%COMP%] {\n  display: block;\n  border: 1px solid #ccc;\n  border-radius: 3px;\n  position: relative;\n  background-color: #fff;\n  min-width: 40px; \n\n  min-height: 85px; \n\n  \n\n  \n\n  \n\n}\nspan.cur_point.sleeper[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  display: block;\n  width: 80%;\n  position: absolute;\n  border: 1px solid #ccc;\n  bottom: 5px;\n  left: 10%;\n  height: 9px;\n  border-radius: 2px;\n  border: 2px solid #6c8cb1;\n  background-color: #fff;\n}\nspan.cur_point.sleeper.horizontal[_ngcontent-%COMP%] {\n  min-width: 85px;\n  min-height: 40px;\n}\nspan.cur_point.sleeper.horizontal[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  height: 80%;\n  width: 12%;\n}\nspan.cur_point.sleeper.gents[_ngcontent-%COMP%] {\n  background-color: #778bef;\n}\nspan.cur_point.sleeper.reserved[_ngcontent-%COMP%] {\n  background-color: #ddd;\n}\nspan.cur_point.sleeper.ladies[_ngcontent-%COMP%] {\n  background-color: #f58eb1;\n}\nspan.cur_point.sleeper.ladies-reserved[_ngcontent-%COMP%] {\n  background-color: #fbcb21;\n}\nspan.cur_point.sleeper.selected[_ngcontent-%COMP%] {\n  background-color: #52c328;\n}\nspan.cur_point.sleeper[_ngcontent-%COMP%]    + span[_ngcontent-%COMP%] {\n  color: #000;\n}\nspan.cur_point.sleeper.selected[_ngcontent-%COMP%]    + span[_ngcontent-%COMP%] {\n  color: #fff;\n}\n\n\n\nspan.cur_point.seat[_ngcontent-%COMP%] {\n  display: block;\n  position: relative;\n  margin: 0px 2px 0px 0px; \n\n  min-width: 45px; \n\n  min-height: 45px; \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n}\nspan.cur_point.seat[_ngcontent-%COMP%]    + span[_ngcontent-%COMP%] {\n  color: #000;\n}\nspan.cur_point.seat[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  background-color: #fff;\n}\nspan.cur_point.seat[_ngcontent-%COMP%]   span[_ngcontent-%COMP%]:nth-child(1) {\n  width: 82%;\n  display: block;\n  height: 100%;\n  border: 1px solid #bbb;\n  position: absolute;\n  left: 16%;\n  border-radius: 2px;\n}\nspan.cur_point.seat[_ngcontent-%COMP%]   span[_ngcontent-%COMP%]:nth-child(2) {\n  display: block;\n  width: 7px;\n  border: 1px solid #bbb;\n  border-radius: 20%;\n  position: absolute;\n  background-color: #fff;\n  right: -1px;\n  height: 23px;\n  top: 13px;\n}\nspan.cur_point.seat[_ngcontent-%COMP%]   span[_ngcontent-%COMP%]:nth-child(3) {\n  display: block;\n  width: 7px;\n  border: 1px solid #bbb;\n  border-radius: 20%;\n  position: absolute;\n  left: 3px;\n  background-color: #fff;\n  height: 23px;\n  top: 13px;\n}\nspan.cur_point.seat[_ngcontent-%COMP%]   span[_ngcontent-%COMP%]:nth-child(4) {\n  display: block;\n  height: 7px;\n  width: 92%;\n  border: 1px solid #bbb;\n  border-radius: 20%;\n  position: absolute;\n  left: 9%;\n  background-color: #fff;\n  bottom: -4px;\n}\nspan.cur_point.seat.gents[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  background-color: #778bef;\n  border-color: #475b9f;\n}\nspan.cur_point.seat.reserved[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  background-color: #ddd;\n  border-color: #aaa;\n}\nspan.cur_point.seat.ladies[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  background-color: #f58eb1;\n  border-color: #b55e91;\n}\nspan.cur_point.seat.ladies-reserved[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  background-color: #fbcb21;\n  border-color: #bb9b01;\n}\nspan.cur_point.seat.selected[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  background-color: #52c328;\n  border-color: #329308;\n}\nspan.cur_point.seat.selected[_ngcontent-%COMP%]    + span[_ngcontent-%COMP%] {\n  color: #fff;\n}\n\n\n\n.seat-number.v-small[_ngcontent-%COMP%] {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n  z-index: 10;\n  pointer-events: none;\n  font-size: 9px; \n\n  font-weight: bold;\n  color: #000;\n  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);\n}\n\n\n\nspan.cur_point.sleeper[_ngcontent-%COMP%]   .seat-number.v-small[_ngcontent-%COMP%] {\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n  color: inherit;\n}\n\n\n\nspan.cur_point.sleeper.horizontal[_ngcontent-%COMP%]   .seat-number.v-small[_ngcontent-%COMP%] {\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%) rotate(-90deg);\n  color: inherit;\n}\n\n\n\nspan.cur_point.seat[_ngcontent-%COMP%]   .seat-number.v-small[_ngcontent-%COMP%] {\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n  color: inherit;\n}\n\n.opacity-filter[_ngcontent-%COMP%] {\n  opacity: 0.25;\n}\n\n.seat-cell[_ngcontent-%COMP%] {\n  transition: opacity 0.3s ease;\n}\n.seat-cell.opacity-filter[_ngcontent-%COMP%] {\n  opacity: 0.3;\n}\n\n\n\n.seat-cell.opacity-filter[_ngcontent-%COMP%]:hover {\n  opacity: 0.5;\n}\n\n\n\n.seat-legend[_ngcontent-%COMP%] {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px; \n\n  margin-top: 15px; \n\n  padding: 12px; \n\n  background: white;\n  border-radius: 8px;\n  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);\n}\n.seat-legend[_ngcontent-%COMP%]   .legend-item[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 6px; \n\n  font-size: 11px; \n\n  color: #666;\n}\n.seat-legend[_ngcontent-%COMP%]   .legend-item[_ngcontent-%COMP%]   .legend-seat[_ngcontent-%COMP%] {\n  width: 18px; \n\n  height: 18px; \n\n  border-radius: 4px;\n  border: 1px solid #ddd;\n}\n.seat-legend[_ngcontent-%COMP%]   .legend-item[_ngcontent-%COMP%]   .legend-seat.available[_ngcontent-%COMP%] {\n  background-color: #fff;\n  border-color: #6c8cb1;\n}\n.seat-legend[_ngcontent-%COMP%]   .legend-item[_ngcontent-%COMP%]   .legend-seat.selected[_ngcontent-%COMP%] {\n  background-color: #52c328;\n  border-color: #329308;\n}\n.seat-legend[_ngcontent-%COMP%]   .legend-item[_ngcontent-%COMP%]   .legend-seat.reserved[_ngcontent-%COMP%] {\n  background-color: #ddd;\n  border-color: #aaa;\n}\n.seat-legend[_ngcontent-%COMP%]   .legend-item[_ngcontent-%COMP%]   .legend-seat.ladies[_ngcontent-%COMP%] {\n  background-color: #f58eb1;\n  border-color: #b55e91;\n}\n.seat-legend[_ngcontent-%COMP%]   .legend-item[_ngcontent-%COMP%]   .legend-seat.gents[_ngcontent-%COMP%] {\n  background-color: #778bef;\n  border-color: #475b9f;\n}\n\n\n\nion-content[_ngcontent-%COMP%] {\n  --padding-bottom: 12px; \n\n}\n\n\n\n.bottom[_ngcontent-%COMP%] {\n  position: fixed;\n  bottom: 0;\n  left: 0;\n  right: 0;\n  z-index: 1000;\n  background: white;\n  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);\n}\n.bottom.up[_ngcontent-%COMP%] {\n  transform: translateY(0);\n}\n.bottom.down[_ngcontent-%COMP%] {\n  transform: translateY(100%);\n}\n\n\n\n@media (max-width: 768px) {\n  .coach-container[_ngcontent-%COMP%] {\n    padding: 8px; \n\n    margin: 0 auto 65px auto;\n    max-width: calc(100vw - 16px); \n\n  }\n  .coach-layout-content[_ngcontent-%COMP%] {\n    padding: 5px 8px 120px 8px; \n\n    background-color: f7f9fb;\n  }\n  .v-small[_ngcontent-%COMP%] {\n    font-size: 8px;\n  }\n  .seat-legend[_ngcontent-%COMP%] {\n    gap: 8px; \n\n    margin-top: 10px;\n    padding: 8px;\n  }\n  .seat-legend[_ngcontent-%COMP%]   .legend-item[_ngcontent-%COMP%] {\n    font-size: 10px;\n  }\n  .seat-legend[_ngcontent-%COMP%]   .legend-item[_ngcontent-%COMP%]   .legend-seat[_ngcontent-%COMP%] {\n    width: 14px;\n    height: 14px;\n  }\n  \n\n  span.cur_point.seat[_ngcontent-%COMP%] {\n    min-width: 35px;\n    min-height: 30px;\n    margin: 0px 1px 0px 0px;\n  }\n  span.cur_point.sleeper[_ngcontent-%COMP%] {\n    min-width: 35px;\n    min-height: 75px;\n  }\n  span.cur_point.sleeper.horizontal[_ngcontent-%COMP%] {\n    min-width: 75px;\n    min-height: 35px;\n  }\n}\n@media (max-width: 480px) {\n  .v-small[_ngcontent-%COMP%] {\n    font-size: 7px;\n  }\n  .coach-layout-content[_ngcontent-%COMP%] {\n    padding: 4px 6px 120px 6px; \n\n  }\n  .coach-container[_ngcontent-%COMP%] {\n    padding: 6px;\n    margin: 0 auto 65px auto;\n    max-width: calc(100vw - 12px); \n\n  }\n  .coach-table[_ngcontent-%COMP%] {\n    padding: 6px;\n    margin: 0 0 0px 0;\n  }\n  \n\n  span.cur_point.seat[_ngcontent-%COMP%] {\n    min-width: 41px;\n    min-height: 35px;\n  }\n  span.cur_point.sleeper[_ngcontent-%COMP%] {\n    min-width: 38px;\n    min-height: 80px;\n  }\n  span.cur_point.sleeper.horizontal[_ngcontent-%COMP%] {\n    min-width: 77px;\n    min-height: 38px;\n  }\n}\n\n\n.coach-table-wrapper[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: center;\n  align-items: flex-start;\n  width: -moz-fit-content;\n  width: fit-content;\n  min-height: -moz-fit-content;\n  min-height: fit-content;\n}\n\n\n\n.coach-row[_ngcontent-%COMP%] {\n  margin: 0;\n  padding: 0;\n}\n\n.seat-cell[_ngcontent-%COMP%] {\n  margin: 0;\n  padding: 1px;\n}\n\n\n\n.gangway-element[_ngcontent-%COMP%] {\n  max-width: 35px;\n  min-width: 25px;\n}\n\n.infoIcon[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: end;\n  margin-right: 4%;\n}\n\n.stearingCenter[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  font-weight: bold;\n}\n\n.shyamoli-infoIcon[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: end;\n  margin-right: 4%;\n}\n.shyamoli-infoIcon[_ngcontent-%COMP%]   ion-icon[_ngcontent-%COMP%] {\n  height: 28px;\n  width: 28px;\n  color: #5F5F5F;\n}\n\n.seat_icons[_ngcontent-%COMP%] {\n  height: 30px;\n  padding: 4px 2px 0px 4px;\n  width: 32px;\n}\n\n.roof_exit_icon[_ngcontent-%COMP%] {\n  display: block;\n  position: relative;\n  left: 50%;\n  transform: translateX(-50%);\n  box-sizing: border-box;\n  padding: 0;\n  width: 45px;\n  height: 45px;\n  max-width: none;\n  object-fit: contain;\n}\n\n@media (max-width: 768px) {\n  .roof_exit_icon[_ngcontent-%COMP%] {\n    width: 35px;\n    height: 30px;\n  }\n}\n@media (max-width: 480px) {\n  .roof_exit_icon[_ngcontent-%COMP%] {\n    width: 41px;\n    height: 35px;\n  }\n}\n.roof_exit_icon[_ngcontent-%COMP%] {\n  display: block;\n  position: relative;\n  left: 50%;\n  transform: translateX(-50%);\n  box-sizing: border-box;\n  padding: 0;\n  width: 45px;\n  height: 45px;\n  max-width: none;\n  object-fit: contain;\n}\n\n@media (max-width: 768px) {\n  .roof_exit_icon[_ngcontent-%COMP%] {\n    width: 35px;\n    height: 30px;\n  }\n}\n@media (max-width: 480px) {\n  .roof_exit_icon[_ngcontent-%COMP%] {\n    width: 41px;\n    height: 35px;\n  }\n}\n.seat_icons_exit[_ngcontent-%COMP%] {\n  height: 80px;\n  width: 32px;\n}\n\n.gangway_aminities_icons[_ngcontent-%COMP%] {\n  width: 100% !important;\n  background: none !important;\n  box-shadow: none !important;\n}\n\n.coach-container-single-view[_ngcontent-%COMP%] {\n  background: white;\n  border-radius: 4px;\n  border: 1px solid #dddddd;\n  margin: 6px;\n  min-height: -moz-fit-content;\n  min-height: fit-content;\n  width: -moz-fit-content;\n  width: fit-content;\n  display: flex;\n  justify-content: center;\n}\n\n.coach-table-single-view[_ngcontent-%COMP%] {\n  width: -moz-fit-content;\n  width: fit-content; \n\n  min-width: auto; \n\n  border-collapse: separate;\n  background-color: #FFFFFF;\n  border-radius: 4px;\n  padding: 8px; \n\n  margin: 0;\n  table-layout: auto; \n\n}\n\n.shyamoli-fare[_ngcontent-%COMP%] {\n  font-size: 10px;\n  border: none;\n  position: relative;\n  top: 30%;\n  background: transparent;\n  font-size: 11px;\n  \n\n  background: transparent;\n  color: #5F5F5F;\n  font-family: \"Gilroy\" !important;\n  font-weight: 400;\n  display: block;\n  margin-top: 7px;\n}\n\n.shyamoli-fare-seater[_ngcontent-%COMP%] {\n  font-size: 11px;\n  \n\n  background: transparent;\n  color: #5F5F5F;\n  font-family: \"Gilroy\" !important;\n  font-weight: 400;\n  display: block;\n  margin-top: 7px;\n}\n\n.shyamoli-price[_ngcontent-%COMP%] {\n  font-size: 10px !important;\n  font-weight: 500;\n}\n\n.horizontal[_ngcontent-%COMP%]   .shyamoli-price[_ngcontent-%COMP%] {\n  font-size: 9px !important;\n  font-weight: 500;\n  display: inline !important;\n  vertical-align: text-top;\n}\n\n.setlayout[_ngcontent-%COMP%] {\n  place-content: center !important;\n}\n\n.seat-element[_ngcontent-%COMP%]   .berth-seat[_ngcontent-%COMP%] {\n  margin-bottom: 25px;\n}\n\n.seat-element[_ngcontent-%COMP%]   .regular-seat.add-margin[_ngcontent-%COMP%] {\n  margin-bottom: 0px !important;\n}\n\n.regular-seat[_ngcontent-%COMP%] {\n  margin-bottom: 10px;\n}\n\n.showspace[_ngcontent-%COMP%] {\n  margin-bottom: 25px !important;\n}"],
+  styles: ["\n\n.coach-layout-content[_ngcontent-%COMP%] {\n  --ion-background-color: #f8f9fa !important;\n  padding: 8px 16px 120px 16px; \n\n  overflow-y: auto;\n}\n\n.coach-layout-content-cbustheme[_ngcontent-%COMP%] {\n  --ion-background-color: #f8f9fa !important;\n  padding: 8px 16px 120px 16px; \n\n  height: 100vh;\n  overflow-y: auto;\n}\n\n.deck-segment[_ngcontent-%COMP%] {\n  margin-bottom: 15px; \n\n}\n.deck-segment[_ngcontent-%COMP%]   ion-segment-button[_ngcontent-%COMP%] {\n  --color: #666;\n  --color-checked: #fff;\n  --background-checked: #3880ff;\n  --border-radius: 8px;\n  font-weight: 500;\n}\n\n.coach-container[_ngcontent-%COMP%] {\n  background: white;\n  border-radius: 4px;\n  padding: 15px; \n\n  overflow-x: auto;\n  border: 1px solid #dddddd;\n  margin: 0 auto 10px auto; \n\n  min-height: -moz-fit-content;\n  min-height: fit-content; \n\n  width: -moz-fit-content;\n  width: fit-content; \n\n  max-width: calc(100vw - 32px); \n\n  display: flex;\n  justify-content: center;\n}\n\n.coach-table-wrapper[_ngcontent-%COMP%] {\n  width: -moz-fit-content;\n  width: fit-content; \n\n  overflow-x: visible; \n\n  display: flex;\n  justify-content: center; \n\n}\n\n.coach-table[_ngcontent-%COMP%] {\n  width: -moz-fit-content;\n  width: fit-content; \n\n  min-width: auto; \n\n  border-collapse: separate;\n  border-spacing: 2px;\n  background-color: #FFFFFF;\n  border-radius: 4px;\n  padding: 8px; \n\n  margin: 0;\n  table-layout: auto; \n\n}\n\n.coach-row[_ngcontent-%COMP%] {\n  height: auto;\n}\n\n.seat-cell[_ngcontent-%COMP%] {\n  padding: 1px;\n  text-align: center;\n  vertical-align: middle;\n  border: 1px solid transparent;\n  position: relative;\n  box-sizing: border-box;\n  min-width: -moz-fit-content;\n  min-width: fit-content; \n\n}\n\n.empty-cell[_ngcontent-%COMP%] {\n  width: 100%;\n  height: 100%;\n  background: transparent;\n  min-width: 20px; \n\n  min-height: 20px;\n}\n\n.seat-content[_ngcontent-%COMP%] {\n  width: 100%;\n  height: 100%;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  position: relative;\n}\n\n.seat-element[_ngcontent-%COMP%] {\n  width: 100%;\n  height: 100%;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  position: relative;\n}\n\n\n\n.gangway-element[_ngcontent-%COMP%] {\n  width: 100%;\n  height: 100%;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  min-width: 32px; \n\n}\n.gangway-element[_ngcontent-%COMP%]   .gangway-line[_ngcontent-%COMP%] {\n  width: 4px;\n  height: 100%;\n  background: linear-gradient(to bottom, #ddd 0%, #999 50%, #ddd 100%);\n  border-radius: 2px;\n  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);\n}\n\n\n\nspan.cur_point.sleeper[_ngcontent-%COMP%] {\n  display: block;\n  border: 1px solid #ccc;\n  border-radius: 3px;\n  position: relative;\n  background-color: #fff;\n  min-width: 40px; \n\n  min-height: 85px; \n\n  \n\n  \n\n  \n\n}\nspan.cur_point.sleeper[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  display: block;\n  width: 80%;\n  position: absolute;\n  border: 1px solid #ccc;\n  bottom: 5px;\n  left: 10%;\n  height: 9px;\n  border-radius: 2px;\n  border: 2px solid #6c8cb1;\n  background-color: #fff;\n}\nspan.cur_point.sleeper.horizontal[_ngcontent-%COMP%] {\n  min-width: 85px;\n  min-height: 40px;\n}\nspan.cur_point.sleeper.horizontal[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  height: 80%;\n  width: 12%;\n}\nspan.cur_point.sleeper.gents[_ngcontent-%COMP%] {\n  background-color: #778bef;\n}\nspan.cur_point.sleeper.reserved[_ngcontent-%COMP%] {\n  background-color: #ddd;\n}\nspan.cur_point.sleeper.ladies[_ngcontent-%COMP%] {\n  background-color: #f58eb1;\n}\nspan.cur_point.sleeper.ladies-reserved[_ngcontent-%COMP%] {\n  background-color: #fbcb21;\n}\nspan.cur_point.sleeper.selected[_ngcontent-%COMP%] {\n  background-color: #52c328;\n}\nspan.cur_point.sleeper[_ngcontent-%COMP%]    + span[_ngcontent-%COMP%] {\n  color: #000;\n}\nspan.cur_point.sleeper.selected[_ngcontent-%COMP%]    + span[_ngcontent-%COMP%] {\n  color: #fff;\n}\n\n\n\nspan.cur_point.seat[_ngcontent-%COMP%] {\n  display: block;\n  position: relative;\n  margin: 0px 2px 0px 0px; \n\n  min-width: 45px; \n\n  min-height: 45px; \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n}\nspan.cur_point.seat[_ngcontent-%COMP%]    + span[_ngcontent-%COMP%] {\n  color: #000;\n}\nspan.cur_point.seat[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  background-color: #fff;\n}\nspan.cur_point.seat[_ngcontent-%COMP%]   span[_ngcontent-%COMP%]:nth-child(1) {\n  width: 82%;\n  display: block;\n  height: 100%;\n  border: 1px solid #bbb;\n  position: absolute;\n  left: 16%;\n  border-radius: 2px;\n}\nspan.cur_point.seat[_ngcontent-%COMP%]   span[_ngcontent-%COMP%]:nth-child(2) {\n  display: block;\n  width: 7px;\n  border: 1px solid #bbb;\n  border-radius: 20%;\n  position: absolute;\n  background-color: #fff;\n  right: -1px;\n  height: 23px;\n  top: 13px;\n}\nspan.cur_point.seat[_ngcontent-%COMP%]   span[_ngcontent-%COMP%]:nth-child(3) {\n  display: block;\n  width: 7px;\n  border: 1px solid #bbb;\n  border-radius: 20%;\n  position: absolute;\n  left: 3px;\n  background-color: #fff;\n  height: 23px;\n  top: 13px;\n}\nspan.cur_point.seat[_ngcontent-%COMP%]   span[_ngcontent-%COMP%]:nth-child(4) {\n  display: block;\n  height: 7px;\n  width: 92%;\n  border: 1px solid #bbb;\n  border-radius: 20%;\n  position: absolute;\n  left: 9%;\n  background-color: #fff;\n  bottom: -4px;\n}\nspan.cur_point.seat.gents[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  background-color: #778bef;\n  border-color: #475b9f;\n}\nspan.cur_point.seat.reserved[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  background-color: #ddd;\n  border-color: #aaa;\n}\nspan.cur_point.seat.ladies[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  background-color: #f58eb1;\n  border-color: #b55e91;\n}\nspan.cur_point.seat.ladies-reserved[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  background-color: #fbcb21;\n  border-color: #bb9b01;\n}\nspan.cur_point.seat.selected[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  background-color: #52c328;\n  border-color: #329308;\n}\nspan.cur_point.seat.selected[_ngcontent-%COMP%]    + span[_ngcontent-%COMP%] {\n  color: #fff;\n}\n\n\n\n.seat-number.v-small[_ngcontent-%COMP%] {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n  z-index: 10;\n  pointer-events: none;\n  font-size: 9px; \n\n  font-weight: bold;\n  color: #000;\n  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);\n}\n\n\n\nspan.cur_point.sleeper[_ngcontent-%COMP%]   .seat-number.v-small[_ngcontent-%COMP%] {\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n  color: inherit;\n}\n\n\n\nspan.cur_point.sleeper.horizontal[_ngcontent-%COMP%]   .seat-number.v-small[_ngcontent-%COMP%] {\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%) rotate(-90deg);\n  color: inherit;\n}\n\n\n\nspan.cur_point.seat[_ngcontent-%COMP%]   .seat-number.v-small[_ngcontent-%COMP%] {\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n  color: inherit;\n}\n\n.opacity-filter[_ngcontent-%COMP%] {\n  opacity: 0.25;\n}\n\n.seat-cell[_ngcontent-%COMP%] {\n  transition: opacity 0.3s ease;\n}\n.seat-cell.opacity-filter[_ngcontent-%COMP%] {\n  opacity: 0.3;\n}\n\n\n\n.seat-cell.opacity-filter[_ngcontent-%COMP%]:hover {\n  opacity: 0.5;\n}\n\n\n\n.seat-legend[_ngcontent-%COMP%] {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px; \n\n  margin-top: 15px; \n\n  padding: 12px; \n\n  background: white;\n  border-radius: 8px;\n  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);\n}\n.seat-legend[_ngcontent-%COMP%]   .legend-item[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 6px; \n\n  font-size: 11px; \n\n  color: #666;\n}\n.seat-legend[_ngcontent-%COMP%]   .legend-item[_ngcontent-%COMP%]   .legend-seat[_ngcontent-%COMP%] {\n  width: 18px; \n\n  height: 18px; \n\n  border-radius: 4px;\n  border: 1px solid #ddd;\n}\n.seat-legend[_ngcontent-%COMP%]   .legend-item[_ngcontent-%COMP%]   .legend-seat.available[_ngcontent-%COMP%] {\n  background-color: #fff;\n  border-color: #6c8cb1;\n}\n.seat-legend[_ngcontent-%COMP%]   .legend-item[_ngcontent-%COMP%]   .legend-seat.selected[_ngcontent-%COMP%] {\n  background-color: #52c328;\n  border-color: #329308;\n}\n.seat-legend[_ngcontent-%COMP%]   .legend-item[_ngcontent-%COMP%]   .legend-seat.reserved[_ngcontent-%COMP%] {\n  background-color: #ddd;\n  border-color: #aaa;\n}\n.seat-legend[_ngcontent-%COMP%]   .legend-item[_ngcontent-%COMP%]   .legend-seat.ladies[_ngcontent-%COMP%] {\n  background-color: #f58eb1;\n  border-color: #b55e91;\n}\n.seat-legend[_ngcontent-%COMP%]   .legend-item[_ngcontent-%COMP%]   .legend-seat.gents[_ngcontent-%COMP%] {\n  background-color: #778bef;\n  border-color: #475b9f;\n}\n\n\n\nion-content[_ngcontent-%COMP%] {\n  --padding-bottom: 12px; \n\n}\n\n\n\n.bottom[_ngcontent-%COMP%] {\n  position: fixed;\n  bottom: 0;\n  left: 0;\n  right: 0;\n  z-index: 1000;\n  background: white;\n  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);\n}\n.bottom.up[_ngcontent-%COMP%] {\n  transform: translateY(0);\n}\n.bottom.down[_ngcontent-%COMP%] {\n  transform: translateY(100%);\n}\n\n\n\n@media (max-width: 768px) {\n  .coach-container[_ngcontent-%COMP%] {\n    padding: 8px; \n\n    margin: 0 auto 65px auto;\n    max-width: calc(100vw - 16px); \n\n  }\n  .coach-layout-content[_ngcontent-%COMP%] {\n    padding: 5px 8px 120px 8px; \n\n    background-color: f7f9fb;\n  }\n  .v-small[_ngcontent-%COMP%] {\n    font-size: 8px;\n  }\n  .seat-legend[_ngcontent-%COMP%] {\n    gap: 8px; \n\n    margin-top: 10px;\n    padding: 8px;\n  }\n  .seat-legend[_ngcontent-%COMP%]   .legend-item[_ngcontent-%COMP%] {\n    font-size: 10px;\n  }\n  .seat-legend[_ngcontent-%COMP%]   .legend-item[_ngcontent-%COMP%]   .legend-seat[_ngcontent-%COMP%] {\n    width: 14px;\n    height: 14px;\n  }\n  \n\n  span.cur_point.seat[_ngcontent-%COMP%] {\n    min-width: 35px;\n    min-height: 30px;\n    margin: 0px 1px 0px 0px;\n  }\n  span.cur_point.sleeper[_ngcontent-%COMP%] {\n    min-width: 35px;\n    min-height: 75px;\n  }\n  span.cur_point.sleeper.horizontal[_ngcontent-%COMP%] {\n    min-width: 75px;\n    min-height: 35px;\n  }\n}\n@media (max-width: 480px) {\n  .v-small[_ngcontent-%COMP%] {\n    font-size: 7px;\n  }\n  .coach-layout-content[_ngcontent-%COMP%] {\n    padding: 4px 6px 120px 6px; \n\n  }\n  .coach-container[_ngcontent-%COMP%] {\n    padding: 6px;\n    margin: 0 auto 65px auto;\n    max-width: calc(100vw - 12px); \n\n  }\n  .coach-table[_ngcontent-%COMP%] {\n    padding: 6px;\n    margin: 0 0 0px 0;\n  }\n  \n\n  span.cur_point.seat[_ngcontent-%COMP%] {\n    min-width: 41px;\n    min-height: 35px;\n  }\n  span.cur_point.sleeper[_ngcontent-%COMP%] {\n    min-width: 38px;\n    min-height: 80px;\n  }\n  span.cur_point.sleeper.horizontal[_ngcontent-%COMP%] {\n    min-width: 77px;\n    min-height: 38px;\n  }\n}\n\n\n.coach-table-wrapper[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: center;\n  align-items: flex-start;\n  width: -moz-fit-content;\n  width: fit-content;\n  min-height: -moz-fit-content;\n  min-height: fit-content;\n}\n\n\n\n.coach-row[_ngcontent-%COMP%] {\n  margin: 0;\n  padding: 0;\n}\n\n.seat-cell[_ngcontent-%COMP%] {\n  margin: 0;\n  padding: 1px;\n}\n\n\n\n.gangway-element[_ngcontent-%COMP%] {\n  max-width: 35px;\n  min-width: 25px;\n}\n\n.infoIcon[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: end;\n  margin-right: 4%;\n}\n\n.stearingCenter[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  font-weight: bold;\n}\n\n.shyamoli-infoIcon[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: end;\n  margin-right: 4%;\n}\n.shyamoli-infoIcon[_ngcontent-%COMP%]   ion-icon[_ngcontent-%COMP%] {\n  height: 28px;\n  width: 28px;\n  color: #5F5F5F;\n}\n\n.seat_icons[_ngcontent-%COMP%] {\n  height: 30px;\n  padding: 4px 2px 0px 4px;\n  width: 32px;\n}\n\n.roof_exit_icon[_ngcontent-%COMP%] {\n  display: block;\n  position: relative;\n  left: 50%;\n  transform: translateX(-50%);\n  box-sizing: border-box;\n  padding: 0;\n  width: 45px;\n  height: 45px;\n  max-width: none;\n  object-fit: contain;\n}\n\n@media (max-width: 768px) {\n  .roof_exit_icon[_ngcontent-%COMP%] {\n    width: 35px;\n    height: 30px;\n  }\n}\n@media (max-width: 480px) {\n  .roof_exit_icon[_ngcontent-%COMP%] {\n    width: 41px;\n    height: 35px;\n  }\n}\n.roof_exit_icon[_ngcontent-%COMP%] {\n  display: block;\n  position: relative;\n  left: 50%;\n  transform: translateX(-50%);\n  box-sizing: border-box;\n  padding: 0;\n  width: 45px;\n  height: 45px;\n  max-width: none;\n  object-fit: contain;\n}\n\n@media (max-width: 768px) {\n  .roof_exit_icon[_ngcontent-%COMP%] {\n    width: 35px;\n    height: 30px;\n  }\n}\n@media (max-width: 480px) {\n  .roof_exit_icon[_ngcontent-%COMP%] {\n    width: 41px;\n    height: 35px;\n  }\n}\n.seat_icons_exit[_ngcontent-%COMP%] {\n  height: 80px;\n  width: 32px;\n}\n\n.gangway_aminities_icons[_ngcontent-%COMP%] {\n  width: 100% !important;\n  background: none !important;\n  box-shadow: none !important;\n}\n\n.coach-container-single-view[_ngcontent-%COMP%] {\n  background: white;\n  border-radius: 4px;\n  border: 1px solid #dddddd;\n  margin: 6px;\n  min-height: -moz-fit-content;\n  min-height: fit-content;\n  width: -moz-fit-content;\n  width: fit-content;\n  display: flex;\n  justify-content: center;\n}\n\n.coach-table-single-view[_ngcontent-%COMP%] {\n  width: -moz-fit-content;\n  width: fit-content; \n\n  min-width: auto; \n\n  border-collapse: separate;\n  background-color: #FFFFFF;\n  border-radius: 4px;\n  padding: 8px; \n\n  margin: 0;\n  table-layout: auto; \n\n}\n\n.shyamoli-fare[_ngcontent-%COMP%] {\n  font-size: 10px;\n  border: none;\n  position: relative;\n  top: 30%;\n  background: transparent;\n  font-size: 11px;\n  \n\n  background: transparent;\n  color: #5F5F5F;\n  font-family: \"Gilroy\" !important;\n  font-weight: 400;\n  display: block;\n  margin-top: 7px;\n}\n\n.shyamoli-fare-seater[_ngcontent-%COMP%] {\n  font-size: 11px;\n  \n\n  background: transparent;\n  color: #5F5F5F;\n  font-family: \"Gilroy\" !important;\n  font-weight: 400;\n  display: block;\n  margin-top: 7px;\n}\n\n.shyamoli-price[_ngcontent-%COMP%] {\n  font-size: 10px !important;\n  font-weight: 500;\n}\n\n.horizontal[_ngcontent-%COMP%]   .shyamoli-price[_ngcontent-%COMP%] {\n  font-size: 9px !important;\n  font-weight: 500;\n  display: inline !important;\n  vertical-align: text-top;\n}\n\n.setlayout[_ngcontent-%COMP%] {\n  place-content: center !important;\n}\n\n.seat-element[_ngcontent-%COMP%]   .regular-seat.add-margin[_ngcontent-%COMP%] {\n  margin-bottom: 0px !important;\n}\n\n.regular-seat[_ngcontent-%COMP%] {\n  margin-bottom: 10px;\n}\n\n.showspace[_ngcontent-%COMP%] {\n  margin-bottom: 25px !important;\n}"],
   data: {
     animation: [(0,_angular_animations__WEBPACK_IMPORTED_MODULE_10__.trigger)('berthTypeChange', [(0,_angular_animations__WEBPACK_IMPORTED_MODULE_10__.state)('lower', (0,_angular_animations__WEBPACK_IMPORTED_MODULE_10__.style)({
       opacity: 1,
