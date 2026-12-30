@@ -105,9 +105,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _services_common_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../services/common-service */ 6036);
 /* harmony import */ var _services_appdata__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../services/appdata */ 40172);
 /* harmony import */ var _services_util_provider__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../services/util-provider */ 81101);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/common */ 16213);
+/* harmony import */ var _services_push_notification_service__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../services/push-notification.service */ 25606);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @angular/common */ 16213);
 
 var _WaitPage;
+
 
 
 
@@ -198,7 +200,7 @@ function WaitPage_ng_container_4_Template(rf, ctx) {
   }
 }
 class WaitPage {
-  constructor(apiFactory, commonStorage, navCtrl, commonService, appData, util, loadingController, platform) {
+  constructor(apiFactory, commonStorage, navCtrl, commonService, appData, util, loadingController, platform, pushNotificationService) {
     this.apiFactory = apiFactory;
     this.commonStorage = commonStorage;
     this.navCtrl = navCtrl;
@@ -207,6 +209,7 @@ class WaitPage {
     this.util = util;
     this.loadingController = loadingController;
     this.platform = platform;
+    this.pushNotificationService = pushNotificationService;
     this.isWebApp = false;
     this.isBusIcon = false;
     this.appData.newTheme = this.util.getNewTheme();
@@ -263,12 +266,12 @@ class WaitPage {
       }
       if (this.metaData.loginType == 'Forced Signup with OTP Login' && this.metaData.forced_signup_with_otp_login_for_m_site == true && localStorage.getItem('currentUser') == null) {
         setTimeout(() => {
-          this.navCtrl.navigateForward('forced-login-with-otp');
+          this.navCtrl.navigateForward('forced-login-with-otp').then(() => this.pushNotificationService.onStartupRoutingDone(false));
           // this.navCtrl.navigateForward('/home');
         }, 500);
       } else {
         setTimeout(() => {
-          this.navCtrl.navigateForward('tabs/home');
+          this.navCtrl.navigateForward('tabs/home').then(() => this.pushNotificationService.onStartupRoutingDone(true));
         }, 500);
       }
     } else {
@@ -295,12 +298,12 @@ class WaitPage {
             }
             if (localData.login_type == 'Forced Signup with OTP Login' && localData.forced_signup_with_otp_login_for_m_site == true && localStorage.getItem('currentUser') == null) {
               setTimeout(() => {
-                this.navCtrl.navigateForward('forced-login-with-otp');
+                this.navCtrl.navigateForward('forced-login-with-otp').then(() => this.pushNotificationService.onStartupRoutingDone(false));
                 // this.navCtrl.navigateForward('/home');
               }, 500);
             } else {
               setTimeout(() => {
-                this.navCtrl.navigateForward('tabs/home');
+                this.navCtrl.navigateForward('tabs/home').then(() => this.pushNotificationService.onStartupRoutingDone(true));
               }, 500);
             }
           }
@@ -323,7 +326,7 @@ class WaitPage {
 }
 _WaitPage = WaitPage;
 _WaitPage.ɵfac = function WaitPage_Factory(__ngFactoryType__) {
-  return new (__ngFactoryType__ || _WaitPage)(_angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdirectiveInject"](_services_api_factory__WEBPACK_IMPORTED_MODULE_2__.ApiFactory), _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdirectiveInject"](_services_common_storage__WEBPACK_IMPORTED_MODULE_3__.CommonStorage), _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdirectiveInject"](_ionic_angular__WEBPACK_IMPORTED_MODULE_5__.NavController), _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdirectiveInject"](_services_common_service__WEBPACK_IMPORTED_MODULE_6__.CommonService), _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdirectiveInject"](_services_appdata__WEBPACK_IMPORTED_MODULE_7__.AppData), _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdirectiveInject"](_services_util_provider__WEBPACK_IMPORTED_MODULE_8__.UtilProvider), _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdirectiveInject"](_ionic_angular__WEBPACK_IMPORTED_MODULE_4__.LoadingController), _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdirectiveInject"](_ionic_angular__WEBPACK_IMPORTED_MODULE_5__.Platform));
+  return new (__ngFactoryType__ || _WaitPage)(_angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdirectiveInject"](_services_api_factory__WEBPACK_IMPORTED_MODULE_2__.ApiFactory), _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdirectiveInject"](_services_common_storage__WEBPACK_IMPORTED_MODULE_3__.CommonStorage), _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdirectiveInject"](_ionic_angular__WEBPACK_IMPORTED_MODULE_5__.NavController), _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdirectiveInject"](_services_common_service__WEBPACK_IMPORTED_MODULE_6__.CommonService), _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdirectiveInject"](_services_appdata__WEBPACK_IMPORTED_MODULE_7__.AppData), _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdirectiveInject"](_services_util_provider__WEBPACK_IMPORTED_MODULE_8__.UtilProvider), _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdirectiveInject"](_ionic_angular__WEBPACK_IMPORTED_MODULE_4__.LoadingController), _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdirectiveInject"](_ionic_angular__WEBPACK_IMPORTED_MODULE_5__.Platform), _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdirectiveInject"](_services_push_notification_service__WEBPACK_IMPORTED_MODULE_9__.PushNotificationService));
 };
 _WaitPage.ɵcmp = /*@__PURE__*/_angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdefineComponent"]({
   type: _WaitPage,
@@ -348,7 +351,7 @@ _WaitPage.ɵcmp = /*@__PURE__*/_angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵd
       _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵproperty"]("ngIf", ctx.msite_theme == "seabirdThemeNew");
     }
   },
-  dependencies: [_angular_common__WEBPACK_IMPORTED_MODULE_9__.NgIf, _ionic_angular__WEBPACK_IMPORTED_MODULE_4__.IonContent, _ionic_angular__WEBPACK_IMPORTED_MODULE_4__.IonHeader, _ionic_angular__WEBPACK_IMPORTED_MODULE_4__.IonSpinner],
+  dependencies: [_angular_common__WEBPACK_IMPORTED_MODULE_10__.NgIf, _ionic_angular__WEBPACK_IMPORTED_MODULE_4__.IonContent, _ionic_angular__WEBPACK_IMPORTED_MODULE_4__.IonHeader, _ionic_angular__WEBPACK_IMPORTED_MODULE_4__.IonSpinner],
   encapsulation: 2
 });
 

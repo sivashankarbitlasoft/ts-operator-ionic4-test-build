@@ -173,7 +173,7 @@ _PhoneBookingLookupPage.ɵcmp = /*@__PURE__*/_angular_core__WEBPACK_IMPORTED_MOD
   standalone: false,
   decls: 37,
   vars: 3,
-  consts: [[1, "review-toolbar", 2, "padding-top", "8px", "padding-bottom", "8px"], ["mode", "md", "slot", "start", 2, "position", "absolute"], [3, "fullscreen"], [1, "booking-card"], [1, "header-divider"], ["size", "12"], [1, "description-text"], [1, "input-card"], [1, "field-label"], ["type", "text", "inputmode", "numeric", "placeholder", "e.g. 28684388", 3, "ngModelChange", "ngModel"], [1, "input-divider"], ["type", "tel", "inputmode", "numeric", "placeholder", "e.g. 9098195969", "maxlength", "10", 3, "ngModelChange", "ngModel"], ["expand", "block", 1, "find-booking-btn", 3, "click"], [1, "info-box"], [1, "info-text"], [2, "font-weight", "700"]],
+  consts: [[1, "review-toolbar", 2, "padding-top", "8px", "padding-bottom", "8px"], ["mode", "md", "slot", "start", 2, "position", "absolute"], [3, "fullscreen"], [1, "booking-card"], [1, "header-divider"], ["size", "12"], [1, "description-text"], [1, "input-card"], [1, "field-label"], ["type", "text", "inputmode", "numeric", "placeholder", "e.g. 28XXXXXX", 3, "ngModelChange", "ngModel"], [1, "input-divider"], ["type", "tel", "inputmode", "numeric", "placeholder", "e.g. 90XXXXXXXX", "maxlength", "10", 3, "ngModelChange", "ngModel"], ["expand", "block", 1, "find-booking-btn", 3, "click"], [1, "info-box"], [1, "info-text"], [2, "font-weight", "700"]],
   template: function PhoneBookingLookupPage_Template(rf, ctx) {
     if (rf & 1) {
       _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](0, "ion-header")(1, "ion-toolbar", 0)(2, "ion-buttons", 1);

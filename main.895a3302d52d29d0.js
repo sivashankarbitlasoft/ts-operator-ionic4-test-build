@@ -13775,6 +13775,9 @@ const routes = [{
 }, {
   path: 'save-travellers',
   loadChildren: () => __webpack_require__.e(/*! import() */ 3771).then(__webpack_require__.bind(__webpack_require__, /*! ./save-travellers/save-travellers.module */ 13771)).then(m => m.SaveTravellersPageModule)
+}, {
+  path: 'journey-feedback',
+  loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e(2076), __webpack_require__.e(1461)]).then(__webpack_require__.bind(__webpack_require__, /*! ./journey-feedback/journey-feedback.module */ 61461)).then(m => m.JourneyFeedbackPageModule)
 }];
 class AppRoutingModule {}
 _AppRoutingModule = AppRoutingModule;
@@ -16041,6 +16044,26 @@ class ApiFactory {
   updateFeedback(pnrNum, deviceId, data) {
     return this.postUrl(this.prepareApi(`api/update_feedback_ratings.json?pnr_number=${pnrNum}&device_id=${deviceId}`), data).pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_3__.map)(res => res));
   }
+  journeyFeedbackQuery(params) {
+    const query = {};
+    if (this.authenticate.isLoggedIn() && this.authenticate.token) {
+      query['auth_token'] = this.authenticate.token;
+    } else {
+      query['email_or_phone_number'] = params.email_or_phone_number || '';
+    }
+    query['ticket_number'] = params.ticket_number;
+    query['journey_date'] = params.journey_date;
+    return Object.keys(query).map(key => `${key}=${encodeURIComponent(query[key])}`).join('&');
+  }
+  getJourneyFeedbackConfig(params) {
+    return this.getUrl(this.prepareApi('api/feedback_config.json?', this.journeyFeedbackQuery(params)));
+  }
+  submitJourneyFeedback(params, formData) {
+    const headers = this.getHeaders().delete('Content-Type');
+    return this.http.post(this.prepareApi('api/submit_feedback.json?', this.journeyFeedbackQuery(params)), formData, {
+      headers
+    });
+  }
   getSnackList(resId) {
     return this.getUrl(this.prepareApi(`api/get_snacks_list/${resId}.json`)).pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_3__.map)(res => res));
   }
@@ -16313,7 +16336,7 @@ class AppData {
     this.isANDROID = false; // For making android build change <base href="./"> to <base href="/"> otherwise keep it <base href="/"> in index.html page
     this.isWEBAPP = true; // For making www folder or mobweb build change <base href="/"> to <base href="./"> otherwise keep it <base href="/"> in index.html page
     //Mobile web or IOS version can change from here
-    this.mobileWebVersion = "28.12.26"; // For making www folder or mobweb build change <base href="/"> to <base href="./"> otherwise keep it <base href="/"> in index.html page
+    this.mobileWebVersion = "30.12.26"; // For making www folder or mobweb build change <base href="/"> to <base href="./"> otherwise keep it <base href="/"> in index.html page
     this.iosVersion = "1.0";
     this.androidVersion = "26.2";
     this.IsVideoSplash = false; // For making www folder or mobweb build change <base href="/"> to <base href="./"> otherwise keep it <base href="/"> in index.html page
@@ -17113,7 +17136,8 @@ class CommonService {
       minimumSeatCountForGroupOffer: (localData === null || localData === void 0 ? void 0 : localData.minimum_seat_count_for_group_offer) || 0,
       isAutoApplyGroupOffer: (localData === null || localData === void 0 ? void 0 : localData.is_auto_apply_group_offer) || false,
       show_fare_on_calendar: (localData === null || localData === void 0 ? void 0 : localData.show_fare_on_calendar) || false,
-      availableSeatTypeCountDisplayOnSrpPage: (localData === null || localData === void 0 ? void 0 : localData.show_available_seat_type_count_display_on_srp_page) || false
+      availableSeatTypeCountDisplayOnSrpPage: (localData === null || localData === void 0 ? void 0 : localData.show_available_seat_type_count_display_on_srp_page) || false,
+      enable_journey_feedback: (localData === null || localData === void 0 ? void 0 : localData.enable_journey_feedback) || false
       // -----------------------------------end---------------------------------------------------------------------
     };
     let metaData = preparedData;
@@ -18839,6 +18863,55 @@ class PluginProvider {
       }
     })();
   }
+  getFreshLocation() {
+    var _this5 = this;
+    return (0,_Users_sivashankar_Documents_OfficeProjects_Ionic_ts_operator_ionic4_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (timeoutMs = 5000) {
+      const requestedAt = Date.now();
+      const within = (p, ms) => new Promise(resolve => {
+        const timer = setTimeout(() => resolve(null), ms);
+        p.then(v => {
+          clearTimeout(timer);
+          resolve(v);
+        }, () => {
+          clearTimeout(timer);
+          resolve(null);
+        });
+      });
+      try {
+        var _pos$coords3, _pos$coords4;
+        if (_capacitor_core__WEBPACK_IMPORTED_MODULE_2__.Capacitor.isNativePlatform()) {
+          let status = yield within(_capacitor_geolocation__WEBPACK_IMPORTED_MODULE_1__.Geolocation.checkPermissions(), 1000);
+          if ((status === null || status === void 0 ? void 0 : status.location) !== 'granted' && (status === null || status === void 0 ? void 0 : status.coarseLocation) !== 'granted') {
+            status = yield within(_capacitor_geolocation__WEBPACK_IMPORTED_MODULE_1__.Geolocation.requestPermissions(), 15000);
+            if ((status === null || status === void 0 ? void 0 : status.location) !== 'granted' && (status === null || status === void 0 ? void 0 : status.coarseLocation) !== 'granted') {
+              return null;
+            }
+          }
+        }
+        const fixStartedAt = Date.now();
+        const pos = yield within(_capacitor_geolocation__WEBPACK_IMPORTED_MODULE_1__.Geolocation.getCurrentPosition({
+          enableHighAccuracy: true,
+          maximumAge: 0,
+          timeout: timeoutMs
+        }), timeoutMs + 1000);
+        const coords = {
+          latitude: pos === null || pos === void 0 || (_pos$coords3 = pos.coords) === null || _pos$coords3 === void 0 ? void 0 : _pos$coords3.latitude,
+          longitude: pos === null || pos === void 0 || (_pos$coords4 = pos.coords) === null || _pos$coords4 === void 0 ? void 0 : _pos$coords4.longitude
+        };
+        const timestamp = Number(pos === null || pos === void 0 ? void 0 : pos.timestamp);
+        if (!_this5.isValidCoords(coords) || !isFinite(timestamp) || timestamp < Math.min(requestedAt, fixStartedAt) - 1000) {
+          return null;
+        }
+        return {
+          latitude: coords.latitude,
+          longitude: coords.longitude,
+          timestamp
+        };
+      } catch (e) {
+        return null;
+      }
+    }).apply(this, arguments);
+  }
 }
 _PluginProvider = PluginProvider;
 _PluginProvider.ɵfac = function PluginProvider_Factory(__ngFactoryType__) {
@@ -18879,13 +18952,20 @@ var _PushNotificationService;
 
 
 class PushNotificationService {
-  constructor(platform, appdata, commonStorage, apiFactory) {
+  constructor(platform, appdata, commonStorage, apiFactory,
+  // Inject API factory service
+  navCtrl, zone) {
     this.platform = platform;
     this.appdata = appdata;
     this.commonStorage = commonStorage;
     this.apiFactory = apiFactory;
+    this.navCtrl = navCtrl;
+    this.zone = zone;
     this.fcmToken = '';
     this.isInitialized = false;
+    this.startupRoutingDone = false;
+    this.pendingJourneyFeedback = null;
+    this.lastHandledNotificationId = '';
   }
   initializePushNotifications() {
     var _this = this;
@@ -19073,6 +19153,9 @@ class PushNotificationService {
           // Navigate to offers page
           this.navigateToOffers();
           break;
+        case 'journey_feedback':
+          this.handleJourneyFeedback(notificationData, notification);
+          break;
         case 'general':
         default:
           // Navigate to home or notifications page
@@ -19082,6 +19165,64 @@ class PushNotificationService {
     }
     // Store the notification
     this.storeNotification(notification.notification);
+  }
+  handleJourneyFeedback(data, notification) {
+    var _notification$notific, _notification$notific2, _data$pnr_number, _data$journey_date;
+    if (notification.actionId === 'dismiss') {
+      return;
+    }
+    const notificationId = String((_notification$notific = (_notification$notific2 = notification.notification) === null || _notification$notific2 === void 0 ? void 0 : _notification$notific2.id) !== null && _notification$notific !== void 0 ? _notification$notific : '').trim();
+    if (notificationId) {
+      if (notificationId === this.lastHandledNotificationId) {
+        return;
+      }
+      this.lastHandledNotificationId = notificationId;
+    }
+    const pnr = String((_data$pnr_number = data.pnr_number) !== null && _data$pnr_number !== void 0 ? _data$pnr_number : '').trim();
+    const journeyDate = String((_data$journey_date = data.journey_date) !== null && _data$journey_date !== void 0 ? _data$journey_date : '').trim();
+    if (!pnr || !this.isValidJourneyDate(journeyDate)) {
+      console.warn('journey_feedback notification ignored: missing or invalid pnr_number / journey_date');
+      return;
+    }
+    const params = {
+      ticket_number: pnr,
+      journey_date: journeyDate
+    };
+    if (this.startupRoutingDone) {
+      this.openJourneyFeedback(params);
+    } else {
+      this.pendingJourneyFeedback = params;
+    }
+  }
+  isValidJourneyDate(value) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+    if (!match) {
+      return false;
+    }
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    const day = Number(match[3]);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+  }
+  openJourneyFeedback(params) {
+    this.zone.run(() => {
+      this.navCtrl.navigateForward('journey-feedback', {
+        queryParams: {
+          from_page: '/tabs/home',
+          ticket_number: params.ticket_number,
+          journey_date: params.journey_date
+        }
+      });
+    });
+  }
+  onStartupRoutingDone(allowPending) {
+    this.startupRoutingDone = true;
+    const pending = this.pendingJourneyFeedback;
+    this.pendingJourneyFeedback = null;
+    if (pending && allowPending) {
+      this.openJourneyFeedback(pending);
+    }
   }
   navigateToBooking(bookingId) {
     // Implement navigation to booking details
@@ -19314,7 +19455,7 @@ class PushNotificationService {
 }
 _PushNotificationService = PushNotificationService;
 _PushNotificationService.ɵfac = function PushNotificationService_Factory(__ngFactoryType__) {
-  return new (__ngFactoryType__ || _PushNotificationService)(_angular_core__WEBPACK_IMPORTED_MODULE_2__["ɵɵinject"](_ionic_angular__WEBPACK_IMPORTED_MODULE_3__.Platform), _angular_core__WEBPACK_IMPORTED_MODULE_2__["ɵɵinject"](_appdata__WEBPACK_IMPORTED_MODULE_4__.AppData), _angular_core__WEBPACK_IMPORTED_MODULE_2__["ɵɵinject"](_common_storage__WEBPACK_IMPORTED_MODULE_5__.CommonStorage), _angular_core__WEBPACK_IMPORTED_MODULE_2__["ɵɵinject"](_api_factory__WEBPACK_IMPORTED_MODULE_6__.ApiFactory));
+  return new (__ngFactoryType__ || _PushNotificationService)(_angular_core__WEBPACK_IMPORTED_MODULE_2__["ɵɵinject"](_ionic_angular__WEBPACK_IMPORTED_MODULE_3__.Platform), _angular_core__WEBPACK_IMPORTED_MODULE_2__["ɵɵinject"](_appdata__WEBPACK_IMPORTED_MODULE_4__.AppData), _angular_core__WEBPACK_IMPORTED_MODULE_2__["ɵɵinject"](_common_storage__WEBPACK_IMPORTED_MODULE_5__.CommonStorage), _angular_core__WEBPACK_IMPORTED_MODULE_2__["ɵɵinject"](_api_factory__WEBPACK_IMPORTED_MODULE_6__.ApiFactory), _angular_core__WEBPACK_IMPORTED_MODULE_2__["ɵɵinject"](_ionic_angular__WEBPACK_IMPORTED_MODULE_3__.NavController), _angular_core__WEBPACK_IMPORTED_MODULE_2__["ɵɵinject"](_angular_core__WEBPACK_IMPORTED_MODULE_2__.NgZone));
 };
 _PushNotificationService.ɵprov = /*@__PURE__*/_angular_core__WEBPACK_IMPORTED_MODULE_2__["ɵɵdefineInjectable"]({
   token: _PushNotificationService,
@@ -20371,6 +20512,15 @@ function TabsPage_ng_container_2_Template(rf, ctx) {
     _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementContainerEnd"]();
   }
 }
+function TabsPage_ng_container_3_ion_tab_button_7_Template(rf, ctx) {
+  if (rf & 1) {
+    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](0, "ion-tab-button", 60);
+    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](1, "span", 61);
+    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](2, "ion-label", 54);
+    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](3, "My Trips");
+    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]()();
+  }
+}
 function TabsPage_ng_container_3_Template(rf, ctx) {
   if (rf & 1) {
     const _r4 = _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵgetCurrentView"]();
@@ -20386,28 +20536,29 @@ function TabsPage_ng_container_3_Template(rf, ctx) {
     _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](5, "ion-label", 54);
     _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](6, "Home");
     _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]()();
-    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](7, "ion-tab-button", 55);
-    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](8, "span", 56);
-    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](9, "ion-label", 54);
-    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](10, "My Trips");
+    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtemplate"](7, TabsPage_ng_container_3_ion_tab_button_7_Template, 4, 0, "ion-tab-button", 55);
+    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](8, "ion-tab-button", 56);
+    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](9, "span", 57);
+    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](10, "ion-label", 54);
+    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](11, "Offers");
     _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]()();
-    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](11, "ion-tab-button", 57);
-    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](12, "span", 58);
-    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](13, "ion-label", 54);
-    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](14, "Offers");
-    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]()();
-    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](15, "ion-tab-button", 59);
-    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](16, "span", 60);
-    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](17, "ion-label", 54);
-    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](18, "Account");
+    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](12, "ion-tab-button", 58);
+    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](13, "span", 59);
+    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](14, "ion-label", 54);
+    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](15, "Account");
     _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]()()()();
     _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementContainerEnd"]();
+  }
+  if (rf & 2) {
+    const ctx_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵnextContext"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](7);
+    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵproperty"]("ngIf", ctx_r1.GenralLogin);
   }
 }
 function TabsPage_ng_container_4_ion_tab_button_7_Template(rf, ctx) {
   if (rf & 1) {
     _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](0, "ion-tab-button", 20);
-    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](1, "ion-icon", 66);
+    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](1, "ion-icon", 67);
     _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](2, "ion-label");
     _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](3, "Bookings");
     _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]()();
@@ -20420,8 +20571,8 @@ function TabsPage_ng_container_4_ion_tab_button_7_Template(rf, ctx) {
 }
 function TabsPage_ng_container_4_ion_tab_button_8_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](0, "ion-tab-button", 67);
-    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](1, "ion-icon", 68);
+    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](0, "ion-tab-button", 68);
+    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](1, "ion-icon", 69);
     _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](2, "ion-label");
     _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](3, "My Profile");
     _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]()();
@@ -20436,20 +20587,20 @@ function TabsPage_ng_container_4_Template(rf, ctx) {
   if (rf & 1) {
     const _r5 = _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵgetCurrentView"]();
     _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementContainerStart"](0);
-    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](1, "ion-tabs", 61);
+    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](1, "ion-tabs", 62);
     _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵlistener"]("ionTabsDidChange", function TabsPage_ng_container_4_Template_ion_tabs_ionTabsDidChange_1_listener($event) {
       _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵrestoreView"](_r5);
       const ctx_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵnextContext"]();
       return _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵresetView"](ctx_r1.get1($event));
     });
-    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](2, "ion-tab-bar", 62)(3, "ion-tab-button", 10);
-    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](4, "ion-icon", 63);
+    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](2, "ion-tab-bar", 63)(3, "ion-tab-button", 10);
+    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](4, "ion-icon", 64);
     _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](5, "ion-label");
     _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](6, "Home");
     _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]()();
-    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtemplate"](7, TabsPage_ng_container_4_ion_tab_button_7_Template, 4, 2, "ion-tab-button", 8)(8, TabsPage_ng_container_4_ion_tab_button_8_Template, 4, 2, "ion-tab-button", 64);
+    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtemplate"](7, TabsPage_ng_container_4_ion_tab_button_7_Template, 4, 2, "ion-tab-button", 8)(8, TabsPage_ng_container_4_ion_tab_button_8_Template, 4, 2, "ion-tab-button", 65);
     _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](9, "ion-tab-button", 27);
-    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](10, "ion-icon", 65);
+    _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](10, "ion-icon", 66);
     _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](11, "ion-label");
     _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](12, "More");
     _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]()()()();
@@ -20545,10 +20696,10 @@ _TabsPage.ɵcmp = /*@__PURE__*/_angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵd
   standalone: false,
   decls: 5,
   vars: 5,
-  consts: [[4, "ngIf"], [1, "themeone-tabs", 3, "ionTabsDidChange"], ["slot", "bottom", 2, "padding-top", "5px", "font-family", "'Roboto',sans-serif !important"], ["tab", "home", 4, "ngIf"], ["tab", "my-bookings", 2, "display", "none"], ["src", "./assets/new/cbusTabExplore.svg", "name", "clipboard-outline", "class", "themeone-icon", 4, "ngIf"], ["src", "./assets/new/cbusexplore.svg", "name", "custom-home", "class", "themeone-icon", 4, "ngIf"], [1, "themeone-label-color"], ["tab", "my-bookings", 4, "ngIf"], ["tab", "more", 4, "ngIf"], ["tab", "home"], ["src", "./assets/new/cbusTabhome.svg", "name", "clipboard-outline", "class", "themeone-icon", 4, "ngIf"], ["src", "./assets/new/cbushome-2.svg", "name", "custom-home", "class", "themeone-icon", 4, "ngIf"], ["src", "./assets/new/cbusTabhome.svg", "name", "clipboard-outline", 1, "themeone-icon"], ["src", "./assets/new/cbushome-2.svg", "name", "custom-home", 1, "themeone-icon"], ["src", "./assets/new/cbusTabhome.svg", "name", "clipboard-outline", "class", "themeone-icon", "style", "filter: invert(63%) sepia(46%) saturate(3107%) hue-rotate(330deg) brightness(100%) contrast(102%);\n        ", 4, "ngIf"], [1, "networkLable"], ["src", "./assets/new/cbusTabhome.svg", "name", "clipboard-outline", 1, "themeone-icon", 2, "filter", "invert(63%) sepia(46%) saturate(3107%) hue-rotate(330deg) brightness(100%) contrast(102%)"], ["src", "./assets/new/cbusTabExplore.svg", "name", "clipboard-outline", 1, "themeone-icon"], ["src", "./assets/new/cbusexplore.svg", "name", "custom-home", 1, "themeone-icon"], ["tab", "my-bookings"], ["src", "./assets/new/cbusTabmytrip.svg", "name", "clipboard-outline", "class", "themeone-icon", 4, "ngIf"], ["src", "./assets/new/receipt-2.svg", "name", "custom-home", "class", "themeone-icon", 4, "ngIf"], ["src", "./assets/new/cbusTabmytrip.svg", "name", "clipboard-outline", 1, "themeone-icon"], ["src", "./assets/new/receipt-2.svg", "name", "custom-home", 1, "themeone-icon"], ["src", "./assets/new/receipt-2.svg", "name", "custom-home", "class", "themeone-icon", "style", "filter: invert(63%) sepia(46%) saturate(3107%) hue-rotate(330deg) brightness(100%) contrast(102%);", 4, "ngIf"], ["src", "./assets/new/receipt-2.svg", "name", "custom-home", 1, "themeone-icon", 2, "filter", "invert(63%) sepia(46%) saturate(3107%) hue-rotate(330deg) brightness(100%) contrast(102%)"], ["tab", "more"], ["src", "./assets/new/cbusTabprofile.svg", "name", "ellipsis-horizontal-outline", "class", "themeone-icon", 4, "ngIf"], ["src", "./assets/new/cbusprofile.svg", "name", "ellipsis-horizontal-outline", "name", "custom-home", 4, "ngIf"], ["src", "./assets/new/cbusTabprofile.svg", "name", "ellipsis-horizontal-outline", 1, "themeone-icon"], ["src", "./assets/new/cbusprofile.svg", "name", "ellipsis-horizontal-outline", "name", "custom-home"], ["src", "./assets/new/cbusprofile.svg", "name", "ellipsis-horizontal-outline", "name", "custom-home", "style", "filter: invert(63%) sepia(46%) saturate(3107%) hue-rotate(330deg) brightness(100%) contrast(102%);", 4, "ngIf"], ["src", "./assets/new/cbusprofile.svg", "name", "ellipsis-horizontal-outline", "name", "custom-home", 2, "filter", "invert(63%) sepia(46%) saturate(3107%) hue-rotate(330deg) brightness(100%) contrast(102%)"], ["slot", "bottom", 2, "height", "60px"], ["src", "assets/new/Home.svg", "alt", "home", 2, "height", "24px", "width", "24px"], [1, "label-color"], ["tab", "contact-us", 4, "ngIf"], ["src", "assets/new/More.svg", "alt", "more", 2, "height", "24px", "width", "24px"], ["src", "assets/new/Bookings.svg", "alt", "bookings", 2, "height", "24px", "width", "24px"], ["tab", "contact-us"], ["src", "assets/icon/phone.svg", "alt", "phone", 2, "height", "24px", "width", "24px"], [1, "seabirdTheme", 3, "ionTabsDidChange"], ["slot", "bottom"], ["src", "././assets/icon/outline_home_24.svg", "alt", "", 1, "img1"], [1, "textBold"], ["src", "./assets/icon/booking.svg", "alt", "", 1, "img1", 2, "width", "20px"], ["tab", "offer-coupon"], ["src", "./assets/icon/offer.svg", "alt", "", 1, "img1", 2, "width", "20px"], ["src", "././assets/icon/more_icon_outlined.svg", "alt", "", 1, "img1", 2, "width", "24px"], [1, "sb-tabs", 3, "ionTabsDidChange"], ["slot", "bottom", 1, "sb-tab-bar"], ["tab", "home", 1, "sb-tab"], ["aria-hidden", "true", 1, "sb-tab-icon", "sb-tab-icon--home"], [1, "sb-tab-label"], ["tab", "my-bookings", 1, "sb-tab"], ["aria-hidden", "true", 1, "sb-tab-icon", "sb-tab-icon--trips"], ["tab", "offer-coupon", 1, "sb-tab"], ["aria-hidden", "true", 1, "sb-tab-icon", "sb-tab-icon--offers"], ["tab", "more", 1, "sb-tab"], ["aria-hidden", "true", 1, "sb-tab-icon", "sb-tab-icon--account"], [1, "shyamoli-tabs", 3, "ionTabsDidChange"], ["slot", "bottom", 1, "shyamoli-tab-bar"], ["src", "./assets/icon/shyamoli_home.svg"], ["tab", "personal-detail", 4, "ngIf"], ["name", "menu-outline"], ["src", "./assets/icon/shyamoli_booking.svg"], ["tab", "personal-detail"], ["src", "./assets/icon/shyamoli_profile.svg"]],
+  consts: [[4, "ngIf"], [1, "themeone-tabs", 3, "ionTabsDidChange"], ["slot", "bottom", 2, "padding-top", "5px", "font-family", "'Roboto',sans-serif !important"], ["tab", "home", 4, "ngIf"], ["tab", "my-bookings", 2, "display", "none"], ["src", "./assets/new/cbusTabExplore.svg", "name", "clipboard-outline", "class", "themeone-icon", 4, "ngIf"], ["src", "./assets/new/cbusexplore.svg", "name", "custom-home", "class", "themeone-icon", 4, "ngIf"], [1, "themeone-label-color"], ["tab", "my-bookings", 4, "ngIf"], ["tab", "more", 4, "ngIf"], ["tab", "home"], ["src", "./assets/new/cbusTabhome.svg", "name", "clipboard-outline", "class", "themeone-icon", 4, "ngIf"], ["src", "./assets/new/cbushome-2.svg", "name", "custom-home", "class", "themeone-icon", 4, "ngIf"], ["src", "./assets/new/cbusTabhome.svg", "name", "clipboard-outline", 1, "themeone-icon"], ["src", "./assets/new/cbushome-2.svg", "name", "custom-home", 1, "themeone-icon"], ["src", "./assets/new/cbusTabhome.svg", "name", "clipboard-outline", "class", "themeone-icon", "style", "filter: invert(63%) sepia(46%) saturate(3107%) hue-rotate(330deg) brightness(100%) contrast(102%);\n        ", 4, "ngIf"], [1, "networkLable"], ["src", "./assets/new/cbusTabhome.svg", "name", "clipboard-outline", 1, "themeone-icon", 2, "filter", "invert(63%) sepia(46%) saturate(3107%) hue-rotate(330deg) brightness(100%) contrast(102%)"], ["src", "./assets/new/cbusTabExplore.svg", "name", "clipboard-outline", 1, "themeone-icon"], ["src", "./assets/new/cbusexplore.svg", "name", "custom-home", 1, "themeone-icon"], ["tab", "my-bookings"], ["src", "./assets/new/cbusTabmytrip.svg", "name", "clipboard-outline", "class", "themeone-icon", 4, "ngIf"], ["src", "./assets/new/receipt-2.svg", "name", "custom-home", "class", "themeone-icon", 4, "ngIf"], ["src", "./assets/new/cbusTabmytrip.svg", "name", "clipboard-outline", 1, "themeone-icon"], ["src", "./assets/new/receipt-2.svg", "name", "custom-home", 1, "themeone-icon"], ["src", "./assets/new/receipt-2.svg", "name", "custom-home", "class", "themeone-icon", "style", "filter: invert(63%) sepia(46%) saturate(3107%) hue-rotate(330deg) brightness(100%) contrast(102%);", 4, "ngIf"], ["src", "./assets/new/receipt-2.svg", "name", "custom-home", 1, "themeone-icon", 2, "filter", "invert(63%) sepia(46%) saturate(3107%) hue-rotate(330deg) brightness(100%) contrast(102%)"], ["tab", "more"], ["src", "./assets/new/cbusTabprofile.svg", "name", "ellipsis-horizontal-outline", "class", "themeone-icon", 4, "ngIf"], ["src", "./assets/new/cbusprofile.svg", "name", "ellipsis-horizontal-outline", "name", "custom-home", 4, "ngIf"], ["src", "./assets/new/cbusTabprofile.svg", "name", "ellipsis-horizontal-outline", 1, "themeone-icon"], ["src", "./assets/new/cbusprofile.svg", "name", "ellipsis-horizontal-outline", "name", "custom-home"], ["src", "./assets/new/cbusprofile.svg", "name", "ellipsis-horizontal-outline", "name", "custom-home", "style", "filter: invert(63%) sepia(46%) saturate(3107%) hue-rotate(330deg) brightness(100%) contrast(102%);", 4, "ngIf"], ["src", "./assets/new/cbusprofile.svg", "name", "ellipsis-horizontal-outline", "name", "custom-home", 2, "filter", "invert(63%) sepia(46%) saturate(3107%) hue-rotate(330deg) brightness(100%) contrast(102%)"], ["slot", "bottom", 2, "height", "60px"], ["src", "assets/new/Home.svg", "alt", "home", 2, "height", "24px", "width", "24px"], [1, "label-color"], ["tab", "contact-us", 4, "ngIf"], ["src", "assets/new/More.svg", "alt", "more", 2, "height", "24px", "width", "24px"], ["src", "assets/new/Bookings.svg", "alt", "bookings", 2, "height", "24px", "width", "24px"], ["tab", "contact-us"], ["src", "assets/icon/phone.svg", "alt", "phone", 2, "height", "24px", "width", "24px"], [1, "seabirdTheme", 3, "ionTabsDidChange"], ["slot", "bottom"], ["src", "././assets/icon/outline_home_24.svg", "alt", "", 1, "img1"], [1, "textBold"], ["src", "./assets/icon/booking.svg", "alt", "", 1, "img1", 2, "width", "20px"], ["tab", "offer-coupon"], ["src", "./assets/icon/offer.svg", "alt", "", 1, "img1", 2, "width", "20px"], ["src", "././assets/icon/more_icon_outlined.svg", "alt", "", 1, "img1", 2, "width", "24px"], [1, "sb-tabs", 3, "ionTabsDidChange"], ["slot", "bottom", 1, "sb-tab-bar"], ["tab", "home", 1, "sb-tab"], ["aria-hidden", "true", 1, "sb-tab-icon", "sb-tab-icon--home"], [1, "sb-tab-label"], ["tab", "my-bookings", "class", "sb-tab", 4, "ngIf"], ["tab", "offer-coupon", 1, "sb-tab"], ["aria-hidden", "true", 1, "sb-tab-icon", "sb-tab-icon--offers"], ["tab", "more", 1, "sb-tab"], ["aria-hidden", "true", 1, "sb-tab-icon", "sb-tab-icon--account"], ["tab", "my-bookings", 1, "sb-tab"], ["aria-hidden", "true", 1, "sb-tab-icon", "sb-tab-icon--trips"], [1, "shyamoli-tabs", 3, "ionTabsDidChange"], ["slot", "bottom", 1, "shyamoli-tab-bar"], ["src", "./assets/icon/shyamoli_home.svg"], ["tab", "personal-detail", 4, "ngIf"], ["name", "menu-outline"], ["src", "./assets/icon/shyamoli_booking.svg"], ["tab", "personal-detail"], ["src", "./assets/icon/shyamoli_profile.svg"]],
   template: function TabsPage_Template(rf, ctx) {
     if (rf & 1) {
-      _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtemplate"](0, TabsPage_ng_container_0_Template, 14, 8, "ng-container", 0)(1, TabsPage_ng_container_1_Template, 13, 2, "ng-container", 0)(2, TabsPage_ng_container_2_Template, 19, 0, "ng-container", 0)(3, TabsPage_ng_container_3_Template, 19, 0, "ng-container", 0)(4, TabsPage_ng_container_4_Template, 13, 6, "ng-container", 0);
+      _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtemplate"](0, TabsPage_ng_container_0_Template, 14, 8, "ng-container", 0)(1, TabsPage_ng_container_1_Template, 13, 2, "ng-container", 0)(2, TabsPage_ng_container_2_Template, 19, 0, "ng-container", 0)(3, TabsPage_ng_container_3_Template, 16, 1, "ng-container", 0)(4, TabsPage_ng_container_4_Template, 13, 6, "ng-container", 0);
     }
     if (rf & 2) {
       _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵproperty"]("ngIf", ctx.metaData.msiteFolder == "cbustheme" || ctx.metaData.msiteFolder == "networktheme");

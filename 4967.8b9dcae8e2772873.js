@@ -15409,7 +15409,7 @@ class PaymentDetailsPage {
           _this7.accountDeRegisterAlert("", result.message);
         } else if (result.code == 443 && _this7.isWPBooking) {
           _this7.util.showToast(result.message);
-        } else if (_this7.paymentType == "26") {
+        } else if (_this7.paymentType == "26" && result.pay_gay_url && result.CHECKSUMHASH) {
           _this7.redirectToPaytm(result, newBooking = true);
         } else if (_this7.paymentType == "37") {
           _this7.redirectToPayU(result, newBooking = true);
@@ -18079,6 +18079,8 @@ class PaymentDetailsPage {
         this.platform.backButton.subscribeWithPriority(10, () => {
           browser.close();
         });
+      } else if (this.appData.isANDROID && !this.appData.isWEBAPP) {
+        this.openDirectPaytmPgAndroid(htmlContent, result);
       } else if (this.appData.isWEBAPP && !(this.appData.isIOS && isMobileApp)) {
         // WEB fallback
         const form = document.createElement('form');
@@ -18108,6 +18110,99 @@ class PaymentDetailsPage {
         document.body.appendChild(form);
         form.submit();
       }
+    }
+  }
+  openDirectPaytmPgAndroid(htmlContent, result) {
+    var _window$cordova, _browser$on, _browser$on2, _browser$on3;
+    const stopUnavailable = () => {
+      this.loaderService.hideLoadingDefault();
+      this.util.showToast('This payment option needs the mobile app. Please try again from the app.');
+    };
+    if (!((_window$cordova = window.cordova) !== null && _window$cordova !== void 0 && _window$cordova.InAppBrowser)) {
+      console.error('Direct Paytm PG: native InAppBrowser not available');
+      stopUnavailable();
+      return;
+    }
+    const dataUri = `data:text/html;base64,${btoa(unescape(encodeURIComponent(htmlContent)))}`;
+    const browser = this.iab.create(dataUri, '_blank', {
+      location: 'yes',
+      // Android shows the toolbar (Cancel button) only with location=yes
+      hideurlbar: 'yes',
+      hidenavigationbuttons: 'yes',
+      closebuttoncaption: 'Cancel',
+      hardwareback: 'no',
+      // back closes the browser instead of re-submitting the form page
+      zoom: 'no'
+    });
+    const loadStart$ = browser === null || browser === void 0 || (_browser$on = browser.on) === null || _browser$on === void 0 ? void 0 : _browser$on.call(browser, 'loadstart');
+    const loadError$ = browser === null || browser === void 0 || (_browser$on2 = browser.on) === null || _browser$on2 === void 0 ? void 0 : _browser$on2.call(browser, 'loaderror');
+    const exit$ = browser === null || browser === void 0 || (_browser$on3 = browser.on) === null || _browser$on3 === void 0 ? void 0 : _browser$on3.call(browser, 'exit');
+    if (!loadStart$ || !loadError$ || !exit$) {
+      console.error('Direct Paytm PG: InAppBrowser events not available');
+      try {
+        var _browser$close;
+        browser === null || browser === void 0 || (_browser$close = browser.close) === null || _browser$close === void 0 || _browser$close.call(browser);
+      } catch (e) {}
+      stopUnavailable();
+      return;
+    }
+    let handled = false;
+    const subscriptions = [];
+    const cleanup = () => subscriptions.forEach(s => s.unsubscribe());
+    subscriptions.push(loadStart$.subscribe(event => {
+      const url = (event === null || event === void 0 ? void 0 : event.url) || '';
+      if (handled || url.startsWith('http://data:')) {
+        return;
+      }
+      if (url.includes('status=0') || url.includes('pnr_number')) {
+        handled = true;
+        browser.close();
+        this.handleDirectPaytmPgSuccessAndroid(url, result);
+      } else if (url.includes('ticket-already-reserved')) {
+        this.alreadyReserved = true;
+      } else if (url.includes('ticket_failure') || url.includes('status=1') || url.includes('customerCancellation') || url.includes('ticket-cancel') || url.includes('payment-cancelled')) {
+        handled = true;
+        browser.close();
+        this.firebaseAnalyticsService.logCustomEvent('payment_failed', {
+          page: 'Payment Details Page'
+        });
+        this.handlePaymentFailure();
+      }
+    }));
+    subscriptions.push(loadError$.subscribe(event => {
+      console.error('Direct Paytm PG load error', event === null || event === void 0 ? void 0 : event.url, event === null || event === void 0 ? void 0 : event.message);
+      this.loaderService.hideLoadingDefault();
+    }));
+    subscriptions.push(exit$.subscribe(() => {
+      cleanup();
+      this.loaderService.hideLoadingDefault();
+      if (!handled) {
+        handled = true;
+        this.handlePaymentFailure();
+      }
+    }));
+  }
+  handleDirectPaytmPgSuccessAndroid(url, result) {
+    this.firebaseAnalyticsService.logCustomEvent('payment_success', {
+      page: 'Payment Details Page'
+    });
+    this.paymentFailed = false;
+    const match = url.match(/[?&#]pnr_number=([^&#]+)/);
+    const pnr = match ? decodeURIComponent(match[1]) : result !== null && result !== void 0 && result.pnr_number ? String(result.pnr_number) : '';
+    if (pnr) {
+      const ticketRef = {
+        pnr_number: pnr
+      };
+      localStorage.setItem('bookingDetails', JSON.stringify(ticketRef));
+      this.commonStorage.localSet('bookedTicketDetails', ticketRef);
+      this.navCtrl.navigateRoot('booking-details', {
+        queryParams: {
+          new_booking: 'true',
+          hideLocateTrackBus: true
+        }
+      });
+    } else {
+      this.util.showToast('Payment successful. Your ticket will be available in My Bookings.');
     }
   }
   handleBack() {

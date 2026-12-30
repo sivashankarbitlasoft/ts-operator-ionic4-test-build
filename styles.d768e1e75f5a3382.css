@@ -874,6 +874,9 @@ html{font-family:var(--ion-font-family)}@supports(-webkit-touch-callout: none){h
 [data-theme=seabirdThemeNew] .sb-home__bottom-space--fab {
   height: 152px;
 }
+[data-theme=seabirdThemeNew] .sb-home__bottom-space--fab3 {
+  height: 218px;
+}
 [data-theme=seabirdThemeNew] .sb-tab-bar {
   --background: var(--sb-surface);
   --border: 1px solid var(--sb-border);
@@ -1395,6 +1398,23 @@ html{font-family:var(--ion-font-family)}@supports(-webkit-touch-callout: none){h
 }
 [data-theme=seabirdThemeNew] .sb-recent-trip .sb-trip-card__chevron {
   margin-left: auto;
+  width: 40px;
+  height: 35px;
+  transform: none;
+}
+[data-theme=seabirdThemeNew] .sb-trip-card__feedback {
+  flex: 0 0 auto;
+  display: flex;
+  padding: 4px;
+  margin: -4px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+[data-theme=seabirdThemeNew] .sb-trip-card__feedback img {
+  width: 28px;
+  height: 28px;
+  display: block;
 }
 [data-theme=seabirdThemeNew] .sb-trip-card--compact .sb-trip-meta {
   margin-top: 13px;
@@ -6808,6 +6828,22 @@ html{font-family:var(--ion-font-family)}@supports(-webkit-touch-callout: none){h
   --box-shadow: var(--sb-shadow-card-lg);
   border-radius: 50%;
   animation: sb-pulse 1.6s ease-out infinite;
+}
+
+.sb-feedback-fab {
+  --background: var(--sb-color-white);
+  --background-activated: var(--sb-color-sea-tint);
+  --box-shadow: var(--sb-shadow-card-lg);
+  border-radius: 50%;
+}
+
+.sb-feedback-fab__icon {
+  display: block;
+  width: 26px;
+  height: 26px;
+  background-color: var(--sb-color-sea);
+  -webkit-mask: url('Write Feedback.a0c9847cf09f6b5e.svg') center/contain no-repeat;
+  mask: url('Write Feedback.a0c9847cf09f6b5e.svg') center/contain no-repeat;
 }
 
 @keyframes sb-pulse {
